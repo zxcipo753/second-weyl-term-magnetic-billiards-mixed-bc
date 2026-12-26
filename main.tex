@@ -2532,8 +2532,13 @@ and Fourier decay criterion are analytic. The geometric theorems used in
 Sections~\ref{sec:geometry} and~\ref{sec:maggeometry} are external.
 
 \newpage
+\paragraph{Formalization scope.}
+The Lean 4 companion proves the root-averaging criterion for prescribed spherical phase measures, the period-counting bound from uniform Taylor estimates, the matrix identities for linearized returns, and the obstruction to a constant second term under the cluster, form and min--max hypotheses.
+For finite positive measures it characterizes Fourier decay of the action distribution by angular equidistribution against continuous tests with $L^2$ state weights and, for positive actions with integrable reciprocal and eighth-root phases, by the requirement that for each damping parameter $1/(n+1)$ the integrated real part of the repetition sum vanish on all Borel null sets of some finite positive Rajchman measure.
+The geometric constructions, the trace formula, the passage between spectral counts and phase tests, and recovery for actions of both signs remain outside Lean, so none of Theorems~1--5 is formalized in full.
+
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \newcommand{\zref}[1]{\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}
 \newcommand{\aref}[1]{\href{https://doi.org/10.48550/arXiv.#1}{arXiv:#1}}
