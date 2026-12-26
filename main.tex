@@ -1,0 +1,2701 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.83in,centering,
+  headheight=15pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{22,62,97}
+\usepackage[unicode,colorlinks,allcolors=ink,bookmarksnumbered,
+ pdftitle={The second Weyl term for magnetic billiards with mixed boundary conditions},
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdfsubject={Spectral asymptotics of magnetic operators with mixed boundary conditions}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape Magnetic billiards and the second Weyl term}
+\renewcommand{\headrulewidth}{0pt}
+\setlist[enumerate]{leftmargin=2.2em,label=\textup{(\roman*)},itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\D}{\Gamma_D}
+\newcommand{\Rob}{\Gamma_R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Ab}{\mathcal J}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Per}{\mathcal P}
+
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\DeclareMathOperator{\Ai}{Ai}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sinc}{sinc}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\title{\vspace{-1.5em}\bfseries\LARGE The second Weyl term for magnetic billiards\\[3pt]with mixed boundary conditions}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle\vspace{-1.25em}
+\begin{abstract}
+For a smooth planar magnetic potential with positive action on
+almost every periodic ray at energy one, we prove that a constant
+second Weyl term exists exactly when the distribution of primitive
+actions has Fourier transform tending to zero. The resulting
+coefficient is the signed Dirichlet--Robin coefficient. We construct
+two smooth radial fields on the disk with the same positive-measure
+set of periodic collisions up to null sets. Both action distributions
+are atomless, yet only one field satisfies the law.
+
+Small smooth radial fields in a concave modulus $\omega$ guarantee
+strict twist and the law exactly when
+$\int_0^1\omega(t)t^{-3/2}\dd t<\infty$. Otherwise one arbitrarily
+small positive field realizes prescribed least periods $q\ge2$ on
+open annuli exactly when their counting function is $O_\sigma(X^\sigma)$
+for every $\sigma>0$. We also realize these lists without periodic
+open sets, retaining clusters of order $h^{-1}$ in windows of width
+$O(h^2)$ for each fixed partition. For the ambient constant field the criterion is
+nullity of periodic collisions and absence of interior Larmor circles.
+For a fixed connection we prove the law in Euclidean and hyperbolic
+domains and a return-phase criterion on spherical domains.
+\end{abstract}
+
+\section{The two magnetic scalings}\label{sec:intro}
+
+On a round hemisphere every ordinary ray returns after time $2\pi$.
+If the equator is divided into Dirichlet and Neumann semicircles, the
+Laplacian with $A=0$ and $V=0$ has levels
+$(\ell+\tfrac12)(\ell+\tfrac32)$ of multiplicity $\ell+1$
+\cite{Dowker}. The boundary lengths cancel in the Weyl coefficient, yet
+the jumps alone rule out a constant second term. A fixed magnetic
+connection can restore the sharp law while leaving all these rays
+periodic. The mechanism is cancellation in the integral of the phase
+over returning directions. In colatitude $r$ and longitude $\theta$,
+$s\sin^2r\,d\theta$ restores the law for every $s\in\tfrac12\Z\setminus\{0\}$. The placement of the
+two faces determines whether the odd quarter-integers work as well,
+as shown in \eqref{eq:hemisphere}.
+
+A connection growing with frequency bends the rays. In a disk, can an arbitrarily small
+field produce an interval of periodic directions while every ray still
+hits the wall? The answer depends on the norm. A turning point introduces a square-root
+singularity in the derivative of the deflection angle. We use that
+singularity in both directions, first to bound the twist and then to
+prescribe intervals of constant rotation. To pass from these intervals
+to the count at one energy we construct a large space of approximate
+eigenfunctions satisfying the mixed trace constraint. A correction in
+a fixed collar and a dimension estimate at grazing give a window on
+the scale of a bounded scalar perturbation.
+
+For variable fields, different periodic orbits can have different
+actions. We recover Fourier decay of their distribution from the
+sharp count by separating repetitions, even when their actions overlap.
+
+\newpage
+\subsection{Operators and counting conventions}\label{sec:operators}
+Let $M$ be a relatively compact smooth domain in $\R^d$, $\HH^d$ or the
+unit $\sph^d$, $d\ge2$. The disjoint relatively open faces $\D,\Rob$
+cover $\partial M$ off a smooth compact interface $\Sigma$ of codimension
+two in $M$. A face or the interface may be empty. Write $\gamma$ for
+trace, $\nu$ for the outward unit normal and $D=-i\,d$ on functions.
+For a real continuous one-form $A$ on $\overline M$ and real
+$V\in L^\infty(M)$, $\beta\in L^\infty(\Rob)$, define
+\[
+ \begin{aligned}
+ \V&=\{u\in H^1(M):\gamma u=0\text{ on }\D\},\\
+ Q(u)&=\norm{(D-A)u}_2^2+\int_M V|u|^2\dd x_g
+               +\int_{\Rob}\beta|\gamma u|^2\dd S_g .
+ \end{aligned}
+\]
+By the infinitesimal trace inequality the shifted form norm is equivalent
+to the $H^1$ norm on $\V$.
+Compact embedding gives a semibounded self-adjoint operator $H$ with
+compact resolvent. This variational Zaremba realization imposes the
+natural condition $(\partial_\nu-iA(\nu)+\beta)u=0$ on $\Rob$ and
+requires no extra value at $\Sigma$. We call the case $\beta=0$ Neumann.
+
+Write $N_H(\lambda)$ for the eigenvalue count with multiplicities.
+Either $<$ or $\le$ at the cutoff gives the criteria below. Let
+$\omega_j$ denote the volume of the Euclidean unit $j$-ball and set
+\[
+ a=\frac{\omega_d|M|}{(2\pi)^d},\qquad
+ b=\frac{\omega_{d-1}(|\Rob|-|\D|)}{4(2\pi)^{d-1}} .
+\]
+We denote the sharp two-term law by
+\begin{equation}\label{eq:weyl}
+ \W:\qquad N_H(\lambda)=a\lambda^{d/2}+b\lambda^{(d-1)/2}
+                             +o(\lambda^{(d-1)/2}).
+\end{equation}
+In frequency variables $R=\sqrt\lambda$, a fixed shift of the spectral
+parameter changes the polynomial by $O(R^{d-2})$. We shift to $H\ge1$
+whenever we take a square root.
+
+\subsection{Return phases of a fixed connection}\label{sec:fixedstatement}
+Let $\Phi_t$ denote unit-speed specular flow. We take its regular fixed
+set $F_t$ in $S^*M^\circ$, with Liouville measure
+$\dd L=\dd x_g\,\dd S_x$ (unnormalized). Regular paths have only
+finitely many hits in bounded time, all transverse and away from
+$\Sigma$. Include collision-free paths. At almost every point of $F_t$
+the time map has identity differential. Let $m_t$ be the scalar
+Maslov factor of the ordinary Neumann half-wave in identity coordinates
+on half-densities there. This geometric definition makes sense even for
+a continuous connection. Write $n_D(z,t)$ for the number of Dirichlet
+reflections and $\gamma_{z,t}$ for the oriented projected path. For $t>0$
+put
+\begin{equation}\label{eq:phase}
+ C_t(A)=\int_{F_t} m_t(z)(-1)^{n_D(z,t)}
+                 \exp\!\left(i\int_{\gamma_{z,t}} A\right)\dd L(z),
+ \qquad C_{-t}(A)=\overline{C_t(A)} .
+\end{equation}
+
+\begin{theorem}[Fixed connection]\label{thm:fixed}
+On every such Euclidean or hyperbolic domain, \eqref{eq:weyl} holds.
+On a spherical domain,
+\begin{equation}\label{eq:criterion}
+ \W\quad\Longleftrightarrow\quad
+ C_{k\pi}(A)=0\quad\text{for all integers }k\ge1 .
+\end{equation}
+For $A$ with at most countably many circulations on periodic rays, in
+particular for any smooth closed form, this is equivalent to nullity
+of the full periodic set, including interior great circles. If the periodic set has positive
+measure, the real couplings $s$ for which $\W$ holds with $sA$ form a
+possibly empty set with no finite accumulation point. This set depends
+only on the geometry, the partition and $A$, independently of the
+bounded data $\beta,V$.
+\end{theorem}
+
+\newpage
+\subsection{Fields at fixed energy}\label{sec:scaledstatement}
+The principal symbol of $h^2H$ is $|\xi|_g^2$. In the plane we also
+consider the family $P_h$ on the same form domain, with form
+\[
+ Q_h(u)=\norm{(hD+\A)u}_2^2+
+     h^2\int_M V|u|^2\dd x+h^2\int_{\Rob}\beta|\gamma u|^2\dd S .
+\]
+Here $\A$ is a smooth real one-form on $\overline M$, independent of $h$. The plus sign
+gives principal symbol $|\xi+\A|^2$. At energy one and in arclength
+time the equations are $\dot X=v$, $\dot v=B(X)Jv$, where $J$ is
+counterclockwise rotation through $\pi/2$ and $d\A=B\,dx\wedge dy$.
+The analogue of \eqref{eq:weyl} is
+\begin{equation}\label{eq:scaled}
+             N_{P_h}(1)=a h^{-2}+b h^{-1}+o(h^{-1})
+                       \qquad(h\downarrow0).
+\end{equation}
+
+On the unit disk a radial field has the potential
+\[
+ \Phi(r)=\int_0^r yB(y)\dd y,\qquad
+ \A=\Phi(r)\,d\theta=\frac{\Phi(r)}{r^2}(-y\,dx+x\,dy).
+\]
+Here $\Phi$ denotes flux divided by $2\pi$.
+A smooth radial field is smooth in Cartesian coordinates at the origin,
+so this potential extends smoothly there. For continuous $B$ it extends
+continuously. Let $\omega$ be continuous, increasing and concave on
+$[0,1]$, vanishing only at zero. Define
+\[
+ \norm{B}_\omega=\norm{B}_\infty+
+       \sup_{r\ne s}\frac{|B(r)-B(s)|}{\omega(|r-s|)},\qquad
+ I_\omega=\int_0^1\frac{\omega(t)}{t^{3/2}}\dd t .
+\]
+
+\begin{theorem}[Radial threshold]\label{thm:radial}
+For the unit disk the following assertions hold.
+\begin{enumerate}
+\item If $I_\omega<\infty$, some $\eps_\omega>0$ ensures that every
+smooth radial field with $\norm{B}_\omega<\eps_\omega$ has strictly
+twisting collision map. Every periodic iterate differs from the identity
+at first order, the periodic set is null, and \eqref{eq:scaled} holds.
+\item Suppose $I_\omega=\infty$ and $\varnothing\ne\mathcal Q\subseteq
+\{2,3,\ldots\}$. One can realize every $q\in\mathcal Q$ as the least
+period on an open annulus of transverse collisions with a single
+smooth positive radial field of arbitrarily small $\norm{\cdot}_\omega$
+norm if and only if
+\begin{equation}\label{eq:sparse}
+       \#(\mathcal Q\cap[2,X])=O_\sigma(X^\sigma)
+                         \quad\text{for every }\sigma>0 .
+\end{equation}
+Additional periods are allowed. For finite lists one can prescribe
+rotation $2\pi/q$. The same criterion holds for realization on sets
+of positive collision measure with the full periodic set of empty
+interior. Both constructions have no trapped interior rays.
+For every fixed face partition and bounded real $\beta,V$ there
+are $c,C>0$ and $h_j\downarrow0$ such that
+\[
+ \#\{k:|\lambda_k(P_{h_j})-1|\le C h_j^2\}\ \ge c/h_j .
+\]
+In both cases the count at one admits no constant second coefficient.
+
+\item If $I_\omega=\infty$, for each $q\ge2$ and $\eps>0$ there is a
+single positive continuous radial field with $\norm B_\omega<\eps$
+having open annuli of least period $q$ at a sequence of speeds
+tending to infinity. It is smooth
+except possibly at one limiting radius, which these flights avoid.
+The fixed operator with $A=-\Phi(r)\,d\theta$ still satisfies
+\eqref{eq:weyl}.
+\end{enumerate}
+\end{theorem}
+
+For $\omega(t)=t^\alpha$, $0<\alpha\le1$, the guarantee holds exactly
+for $\alpha>1/2$.
+
+\newpage
+\begin{theorem}[Constant field]\label{thm:constant}
+Let $M$ be a bounded smooth planar domain, $B>0$ and
+$\A=\A_B=\frac B2(-y\,dx+x\,dy)$ up to an exact gauge.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $N_{P_h}(1)=a h^{-2}+b' h^{-1}+o(h^{-1})$ for some constant $b'$.
+\item The signed law \eqref{eq:scaled} holds.
+\item The regular periodic collision states are null in the collision
+section and no complete circle of radius $1/B$ lies in the open domain.
+\end{enumerate}
+For a convex table the criterion is $B r_{\rm in}\le1$, where
+$r_{\rm in}$ is the inradius. For a real analytic wall only the circle
+condition is needed.
+\end{theorem}
+
+On a multiply connected table the choice of gauge in this theorem
+specifies the circulations around the holes. For example, $0.9<|X|<1.1$ contains a full unit circle
+although its inradius is $0.1$. On this annulus at $B=1$ the law
+fails for $\A_B$ and holds for $\A_B+\tfrac12\,d\theta$.
+We compute the effect of this circulation in \secref{sec:free}.
+
+\subsection{A criterion for variable fields}
+For the planar family $P_h$ write $\Per$ for the regular periodic
+states on $|\xi+\A|^2=1$, including free orbits. Give the surface
+the measure $\dd\lambda=(2\pi)^{-2}\delta(|\xi+\A|^2-1)\dd X\,\dd\xi$,
+of total mass $a$. Write $T$ for the least Hamiltonian period and
+$s=\oint\xi\cdot\dd X$ for the action over that period. A finite
+measure is called Rajchman if its Fourier transform tends to zero
+at infinity.
+
+\begin{theorem}[Primitive actions]\label{thm:decay}
+Let $M$ be a smooth bounded planar domain and $\A$ smooth on $\overline M$. Suppose
+$s>0$ almost everywhere on $\Per$. Then the following are equivalent.
+\begin{enumerate}
+\item The count at one admits a constant second coefficient.
+\item The signed law \eqref{eq:scaled} holds.
+\item The image of $\lambda|_{\Per}$ under $s$ is Rajchman.
+\end{enumerate}
+The same equivalence holds if $s\ne0$ almost everywhere and the
+magnitudes for each sign lie almost surely in respective disjoint
+Borel subsets of $(0,\infty)$ invariant under every positive
+rational dilation.
+\end{theorem}
+
+The bound $\norm{\A}_\infty<1$ suffices for positivity since
+$s=2T-\oint\A$. An atom rules out decay, but one has to test more
+than atoms. The criterion does not involve the face partition.
+For the fixed operator even the placement of the faces matters.
+
+\begin{theorem}[Atomless examples]\label{thm:cantor}
+Suppose $I_\omega=\infty$. For any integer $q\ge3$ there are two
+arbitrarily small smooth positive radial fields in $\norm{\cdot}_\omega$
+on the disk whose periodic collision sets agree up to null sets
+in the kinetic coordinates $(\theta,p)$. The sets have positive
+measure and almost all their states have least collision period $q$. Both action distributions are atomless and carried by
+sets of Hausdorff dimension zero. For every fixed partition and
+bounded data, one field satisfies \eqref{eq:scaled} and the other
+admits no constant second coefficient.
+\end{theorem}
+
+\newpage
+\subsection{Prior work and the role of the geometric inputs}
+Ivrii's variational theory gives the signed mixed law under
+nonperiodicity \cite[Chapters 7 and 11]{IvriiBook}. See also
+\cite[Example 3.1.8(iii)]{IvriiSurvey} for Dirichlet--Neumann data.
+Peng and Wu \cite[Theorem B(i)]{Quant} treat pure bounded Robin data.
+Wu and Peng \cite[Theorem 3A(i)]{Flat} treat smooth magnetic operators
+with pure covariant conditions on flat and hyperbolic manifolds.
+Huang, Wang and Zhang \cite[Theorems 1.2 and 1.3]{HWZ} allow singular
+scalar potentials in related pure problems. Hu, Huang and Zou
+\cite[Theorem 1.1 and Corollary 1.2]{HHZ} prove planar billiard
+nullity and the Dirichlet and Neumann laws. A scalar change of
+condition on a connected wall entails a rank jump, beyond the smooth
+boundary projections in \cite{Quant}.
+
+When periodic rays occupy positive measure, the second term can
+oscillate. For simple reflection Safarov
+\cite[Theorem 1.2, \S5 and Example 6.1]{Safarov} gives two-sided
+asymptotics with an explicit periodic-ray correction. It already
+combines the reflection, Maslov and subprincipal phases and permits
+complete cancellation on a periodic flow. Ivrii \cite[Corollaries 2.3--2.4 and Example 2.8]{IvriiPeriodic}
+analyzes periodic Hamiltonian flow on an open region and, on a hemisphere,
+the sum of phases at antipodal hits. Jakobson, Safarov and Strohmaier
+\cite[Theorem 6.2 and Appendix C]{JSS} integrate the principal symbol over
+a fixed set in an averaged local Weyl law.
+
+For semiclassical operators without a wall, Petkov and Popov
+\cite[Theorems 1.4 and 5.1, Lemma A.1]{PP} give a trace formula
+involving the primitive action, period and total phase without
+a clean intersection hypothesis. We use their reduction in time
+and one momentum variable on regular tubes, accounting for mixed
+reflections and controlling the discarded mass near the interface.
+Our converse at a single energy must separate different repetitions
+with the same action. We show first that a complex measure summing
+the repetitions has local Fourier decay. Restriction to sets
+invariant under rational dilations and an Abel sum then recover
+decay of the positive primitive measure.
+The disk calculation of Blaschke and Brack \cite[\S4.3 of the preprint]{BB}
+identifies the free cyclotron contribution to the semiclassical
+density. We compare sharp counts at Landau levels with our limits
+away from the jumps in \secref{sec:free}.
+
+The geometric results used below are inputs. For
+\thmref{thm:fixed} we use ordinary periodic nullity in Euclidean and
+hyperbolic space and the spherical length restriction
+\cite{Euclidean,Space}. For \thmref{thm:constant} the crucial additional
+fact from \cite[Theorems D, F and G]{Magnetic} is that the magnetic
+action equals the Hamiltonian time at almost every periodic state on
+the chosen energy surface. We specify these applications in
+Sections~\ref{sec:geometry} and~\ref{sec:maggeometry}.
+
+The radial construction in Sections~\ref{sec:radial}
+and~\ref{sec:quasi} and the proofs of Theorems~\ref{thm:decay}
+and~\ref{thm:cantor} are independent of these geometric inputs.
+Classical magnetic inversion includes the axisymmetric problem at
+fixed angular momentum and varying energy studied by Bogdanov and
+Demkov \cite[\S\S5--6]{BD}. The forward radial scattering formula,
+including center crossings, appears in \cite[Theorem 2.5]{NRV}
+with the opposite magnetic sign. Here we invert the angle at fixed
+energy as angular momentum varies. For the constant-field twist
+calculation see \cite[Proposition 1 and (16)]{BK}.
+For weak constant fields, Bialy \cite[Theorem 1.1]{Bialy}
+constructs convex tables with invariant curves of four-periodic
+orbits. Rigidity under a foliation of an entire grazing collar for a
+constant field is studied in \cite{Collar}. We keep the table circular,
+vary the field and prescribe rotation on sets of positive area. The
+endpoint estimate has to control the field in the specified modulus
+even as the prescribed intervals shrink. The restriction
+\eqref{eq:sparse} is specific to a single smooth rotation function.
+In Minkowski billiards one norm can realize all sufficiently large
+periods when the table may vary \cite[Theorem 1]{Mink}.
+
+For a constant field, \cite[Theorem G]{Magnetic} produces smooth
+tables with a positive-measure set of primitive $q$-returns and no
+open set of $q$-returns for each even $q\ge4$. On the disk we can
+instead perturb a radial field so as to remove open sets of periodic
+points at every period. To keep a spectral cluster we preserve both
+the angle and a primitive of the angle on a closed set of positive
+measure. This distinction matters because the phase of a radial mode
+depends on the action itself.
+
+The last step in \secref{sec:cantor} is to let the action vary on
+just one positive-measure level of the angle. We interpolate on
+the complementary intervals so that the action image either has
+Fourier decay or retains a sequence of nearly constant phases.
+A paired derivative estimate prevents the same perturbation from
+creating an unwanted periodic family on the opposite branch.
+
+\section{Fixed connections and measurable return sets}\label{sec:fixed}
+
+\subsection{Regular rays and return times}\label{sec:geometry}
+We first justify the use of ordinary transverse rays almost everywhere.
+The argument applies also to the smooth magnetic flows used later.
+Directions tangent to the boundary have dimension $2d-3$, as do all
+directions based at $\Sigma$. Flowing these data for one time parameter
+gives a null set in a shell of dimension $2d-1$. A transverse flow box
+transfers this conclusion to first hits from the collision section by
+thickening the initial data through a positive flight interval.
+
+The next-hit map preserves the finite flux measure and is invertible
+where both neighboring hits exist. Departures with no future collision
+have zero flux measure. Otherwise first-flight coordinates up to
+arbitrarily large time would sweep out unbounded volume in a finite
+shell. The same holds backwards. This argument leaves open a separate
+invariant region of free motion. Pull back the exceptional sets under
+countably many iterates. On the remaining section, almost every point
+of each set where the flight time exceeds $1/n$ returns there infinitely
+often in both directions, by recurrence. The union over $n$ covers the
+section. Hence the flight times have divergent sums, excluding finite
+accumulations almost everywhere. Suspending once more proves regularity
+for almost every interior state.
+
+For the fixed operator the canonical rays are ordinary billiards.
+By \cite[Theorem A]{Euclidean} and \cite[Theorem A]{Space}, in Euclidean
+and hyperbolic space every regular periodic collision return has finite
+order of contact with the identity, and the periodic states are null.
+Finite order here means that some positive-order jet differs. The
+linearized map may still have eigenvalue one. Boundedness rules out
+free periodic geodesics in these two geometries.
+
+On the sphere, \cite[Theorem B(1)]{Space} puts the actual flight length
+of an identity Taylor return in $\pi\Z$, and the returns violating this
+restriction for any one collision iterate are null. Suspending the
+countable union of the exceptions and including free great circles of
+period $2\pi$ gives a single conull set on which every nonzero
+return time belongs to $\pi\Z$.
+This controls all times simultaneously. A nullity statement for each
+fixed time separately would be insufficient. For real analytic walls
+with closure of the domain in an open hemisphere, periodic nullity
+follows from \cite[Theorem B(3)]{Space}. The smooth examples in part (2)
+of that theorem explain the need for analyticity in this implication.
+
+\subsection{The local spectral estimates}\label{sec:local}
+Begin with smooth data. On half-densities the metric Laplacian has
+zero subprincipal symbol, and the degree-one magnetic contribution
+to $H$ is $-2A(\xi^\sharp)$. Squaring the symbol of the positive square
+root gives subprincipal symbol $-A(\xi^\sharp)/|\xi|_g$ for $\sqrt H$.
+Its fiber integral vanishes by oddness. In the propagator
+$e^{-it\sqrt H}$ it gives transport by $\exp(i\int A)$.
+
+At normal momentum $\kappa>0$ and inward distance $s$ in the rescaled
+half-space, the reflected projector density relative to the whole
+space is $\pm\sin(2\kappa s)/(2\pi s)$. Its integral, in the Abel sense,
+is
+\[
+ \pm\frac1{2\pi}\lim_{\epsilon\downarrow0}
+       \arctan(2\kappa/\epsilon)=\pm\frac14 .
+\]
+The integrals are bounded uniformly in $\kappa$, and the glancing rim
+has zero tangential fiber volume. The value condition has negative
+sign. Multiplying the covariant derivative condition by the small
+parameter puts the bounded Robin term at lower order and gives the
+positive sign. Integrating over the tangential unit ball yields $b$.
+For the scaled problem, symmetric ordering of the kinetic square gives
+zero Weyl subprincipal symbol. Translation by the frozen potential
+preserves both full and tangential momentum volumes.
+
+We take inner products linear in the first entry. For a spatial
+weight $\psi$, write $a_\psi,b_\psi$ for the coefficients
+with this weight in the volume and boundary integrals. Let
+$(\lambda_j,u_j)$ be orthonormal spectral data of the shifted operator.
+If $k$ is an even Schwartz function of integral one, set
+$K(s)=\int_{-\infty}^s k(u)\dd u$ and use the convention
+$\widehat f(t)=\int_\R e^{-itu}f(u)\dd u$. On a pure regular patch, for
+smooth $\psi$ and $\widehat k$ smooth with sufficiently small compact
+time support, the short-time formula reads
+\begin{equation}\label{eq:short}
+ \sum_j \ip{\psi u_j}{u_j}K(R-\sqrt{\lambda_j})
+       =a_\psi R^d+b_\psi R^{d-1}+o_\psi(R^{d-1}).
+\end{equation}
+The corresponding smoothed density has leading term
+$d a_\psi R^{d-1}$, and the sharp one-term estimate on a unit chart has
+error $O(R^{d-1})$ uniformly on bounded smooth chart families with fixed
+ellipticity and cutoff bounds.
+
+We use the local results of \cite[Chapter 4 and Theorems 7.2.17(ii),
+7.3.2, 7.3.11(i)]{IvriiBook}. At glancing one tests microhyperbolicity
+along a nonzero tangential momentum, and near normal incidence in
+opposite normal directions at the two separated roots. In the elliptic
+region either principal boundary row controls the decaying normal mode.
+For the scaled problem these tests use kinetic momentum, nonzero at
+energy one. In particular the local estimates apply uniformly on a
+small compact energy interval about one.
+
+For clarity, \eqref{eq:short} uses the short-time density with its
+primitive fixed by a smooth energy average. One integrates in energy
+from a level slightly below one and averages that initial level
+against a smooth density of mass one. Smooth functional calculus gives
+the averaged primitive with the volume and reflected half-line terms.
+The same normalization is worked out in \cite[Proposition 12.1]{Quant}.
+For the frequency form, put $h=1/R$ and $u=R-\sqrt{\lambda_j}$.
+The energy argument $(R^2-\lambda_j)/(2R)$ equals $u-u^2/(2R)$.
+On $|u|\le R/2$ the resulting error in a primitive is bounded by
+$C_N R^{-1} u^2(1+|u|)^{-N}$. Elsewhere the difference has rapid decay.
+The unit-band estimate gives total error $O(R^{d-2})$.
+Thus the second coefficient uses more information than the sharp
+one-term bound.
+
+\subsection{Spectral mass near the interface}\label{sec:tube}
+The measure-zero statement about rays through $\Sigma$ does not by
+itself estimate the contribution of waves after such a hit. We first
+control all the spectral mass localized near $\Sigma$.
+
+Write $N_\psi(R)=\sum_{\sqrt{\lambda_j}\le R}\ip{\psi u_j}{u_j}$, with
+frequency as argument. In a ball of radius comparable to $\rho$ take
+$0\le\psi\le1$ with bounded derivatives in rescaled coordinates.
+Assume that a larger concentric ball avoids $\Sigma$ and meets at most
+one pure face. Then for $R\rho\ge1$,
+\begin{equation}\label{eq:local}
+          N_\psi(R)=a_\psi R^d+O((R\rho)^{d-1}).
+\end{equation}
+Indeed, dilate the chart by $\rho^{-1}$ and multiply the operator by
+$\rho^2$. At frequency $\rho R$ the metric is uniformly elliptic and
+the connection and boundary coefficient acquire a factor $\rho$.
+Extend the larger patch to a smooth pure problem, using a common
+lower shift if needed. A bounded shift in these coordinates changes
+the leading count by an amount within the error of \eqref{eq:local}.
+
+Here is the locality argument in detail. By finite propagation the
+wave cosine kernels on the smaller patch agree at uniformly small
+rescaled times. The local energy proof also works for signed Robin
+coefficients, by the trace inequality. Equivalently, for a real
+Lipschitz weight $\varphi$ the real part of the polarized shifted
+form on $e^\varphi u,e^{-\varphi}u$ differs from its value on $u,u$
+by $-\int|d\varphi|^2|u|^2$. Boundary factors cancel and multiplication
+preserves the trace constraint. This gives the usual wave speed bound
+by the exponential weight estimate, and local uniqueness gives
+agreement on the common patch.
+
+Place half of each weighted spectral mass at each sign of the
+frequency. The two even measures have the same convolution with an
+even nonnegative Schwartz density of small time support, strictly
+positive near zero. Such a kernel is obtained by squaring a real
+band-limited Schwartz function and normalizing. The pure bound on
+this convolution at frequency $u$ is $C(1+|u|)^{d-1}$. Positivity
+bounds the mixed mass on each unit interval by the same order.
+The error in smoothing a symmetric interval is bounded by summing
+these estimates against rapidly decreasing tails at its two endpoints.
+This proves \eqref{eq:local} using only the locality of the cosine.
+
+\begin{lemma}[Interface estimate]\label{lem:tube}
+Take a smooth cutoff $0\le\psi_\delta\le1$, equal to one at distance
+at most $\delta$ from $\Sigma$, supported at distance at most
+$2\delta$, with derivatives of order $j$ bounded by $C_j\delta^{-j}$.
+For $R\delta\ge1$,
+\begin{equation}\label{eq:tube}
+ \big|N_{\psi_\delta}(R)-a_{\psi_\delta}R^d\big|
+       \le C(\delta R^{d-1}+R^{d-2}).
+\end{equation}
+The same bound holds for the mass of a unit frequency band. In the
+scaled problem at energy one the analogous errors for the count and
+an $O(h)$ band are $O(\delta h^{1-d}+h^{2-d})$ for $\delta\ge h$.
+\end{lemma}
+
+\begin{proof}
+The volume of the $\rho$-tube is $O(\rho^2)$. Each dyadic layer at
+distance comparable to $\rho$ admits a bounded-overlap partition into
+$O(\rho^{2-d})$ patches of the preceding kind. The cost of
+\eqref{eq:local} on this layer is
+$O(\rho^{2-d}(R\rho)^{d-1})=O(\rho R^{d-1})$. The sum down to scale
+$1/R$ is $O(\delta R^{d-1})$.
+
+In the remaining core use the diagonal bound $E_R(x,x)\le CR^d$
+almost everywhere for the spectral projector. To see this, the
+modulus of the heat evolution is dominated by the scalar full-wall
+Robin evolution with boundary coefficient $-\norm{\beta}_\infty$ and
+potential $-\norm V_\infty$ before shifting. Indeed, test the
+covariant form with the phase of $u$ times a nonnegative test function
+bounded by $|u|$, using regularized phases and passing to the limit.
+The real part of the gradient pairing dominates the scalar pairing
+for $|u|$, and these tests vanish on $\D$. For the resolvent take
+the positive part of the difference between $|u|$ and the scalar
+comparison solution as test function. A sufficiently large shift forces
+that positive part to vanish. Iteration gives heat domination.
+The scalar heat kernel on the smooth wall has diagonal
+$O(t^{-d/2})$ for small $t$. Applying the spectral inequality at
+$t=R^{-2}$ gives the asserted bound. The core thus costs $O(R^{d-2})$,
+also for its subtracted volume. Subtracting the estimates at neighboring
+cutoffs proves the band bound since $a_{\psi_\delta}=O(\delta^2)$.
+
+For the scaled family, domination applied to $P_h/h^2$ is independent
+of the size of $\A/h$. On a regular rescaled chart the operator instead
+has parameter $h/\rho$ and potential with components
+$\A(x_0+\rho\,\cdot)$ in Euclidean coordinates. These are uniformly
+smooth. A band of width $O(h)$ fits in one of width $O(h/\rho)$.
+For localization use the even wave measure of a positive shifted square
+root, with the energy-to-frequency conversion of \secref{sec:local}.
+The same dyadic sum, with core radius $h$, gives the result.
+\end{proof}
+
+For fixed $\delta$ the estimates extend to Schwartz smoothings by
+summing bands. The boundary coefficient in the tube is $O(\delta)$.
+Away from the tube a smooth cutoff in the ordinary boundary collar of
+width $\eta$ has normalized unit-band mass $O_\delta(\eta)$ in the
+limit superior. Indeed, use a positive short-time density majorant
+chosen at a common time depending on the distance from $\Sigma$.
+The leading coefficient of the density is proportional to the
+weighted volume. First take the frequency limit with the cutoff
+fixed, then shrink $\eta$, and finally shrink $\delta$. The same
+argument works for the scaled density. In particular, the unweighted
+unit-band bound is $O((1+R)^{d-1})$. At the interface it is the error
+\emph{after subtraction of volume} in \eqref{eq:tube} that is small
+on the surface scale.
+
+\paragraph{Finite differentiability.}
+The classical nonperiodic law also gives the affirmative fixed-operator
+conclusion under sufficiently high finite differentiability of the
+charts and interface and nullity at all periods. We use
+\cite[Theorems 7.4.14 and 11.2.12, Remark 11.1.8 and Example 11.2.27]{IvriiBook},
+in particular the variational conditions (11.2.101)--(11.2.102).
+The cone condition holds on a regular compact wall. The local scale
+$\rho(x)$ comparable to distance from $\Sigma$, capped at a small
+constant, satisfies $\int_M \rho(x)^{-1}\dd x_g<\infty$ by the tube
+volume bound. Rescaled pure charts retain the required bounds, the
+exceptional boundary set has zero surface measure, and the velocity
+on the energy shell is nonzero. The argument of \secref{sec:geometry}
+checks the termination hypothesis.
+
+In Euclidean space one can take the larger of the differentiability
+needed for these spectral estimates and the geometric threshold of
+\cite[Theorem 1.1]{Finite}, subject to the five formal-optics hypotheses
+there. The geometric values $k(2)=2$ and $k(3)=8$ alone give no such
+threshold for the mixed spectral estimates. On curved tables at finite
+regularity the nullity assumption includes free rays. The comparison
+in \secref{sec:sharp} permits the original rough lower-order data in
+this corollary.
+
+\subsection{A trace formula in a frequency window}\label{sec:window}
+Assume smooth coefficients and walls. Insert $\psi(x)$ in
+\eqref{eq:phase} for $t>0$ to define $C_t^\psi$. For complex weights
+use $C_{-t}^\psi=\overline{C_t^{\overline\psi}}$ and put
+$C_0^\psi=\int_{S^*M}\psi\,\dd L$. We use the simultaneous time
+restriction of \secref{sec:geometry}, vacuous if the periodic set
+is null.
+
+\begin{proposition}\label{prop:window}
+For $f$ Schwartz with $\widehat f\in C_c^\infty(\R)$ and $\psi$ smooth
+on $\overline M$,
+\begin{equation}\label{eq:window}
+ \sum_j\ip{\psi u_j}{u_j} f(R-\sqrt{\lambda_j})
+ =\frac{R^{d-1}}{(2\pi)^d}
+   \sum_{t\in\pi\Z} e^{itR}\widehat f(t)C_t^\psi+o_{\psi,f}(R^{d-1}).
+\end{equation}
+Only finitely many terms occur. No smoothness of the fixed sets is
+assumed.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:tube} and the ordinary collar estimate, it suffices to
+work with compact interior weights. Fix a bounded time interval
+containing $\supp\widehat f$ and zero in its interior.
+
+\smallskip\noindent
+\emph{Localization.}
+At a density point of the fixed set of a smooth map its differential
+is the identity. Otherwise one component of the difference from the
+identity has nonzero gradient, forcing the fixed set locally into a
+hypersurface. Intersect with the full-measure subset where the first
+derivatives of the difference vanish. Applying the same argument
+to those derivatives and iterating gives equality of all jets almost
+everywhere on the fixed set. We may impose this at once for the
+countably many possible times. Homogeneity gives identity differential
+in the radial direction of the symplectic cone as well.
+
+Choose a compact subset of regular initial states with these properties
+losing arbitrarily little Liouville measure. Near any one of them the
+trajectory has a finite sequence of pure transverse impacts on the
+given time interval. Around each return the canonical graph has
+generating coordinates given by final position and initial covector,
+since its differential is the identity. Outside small neighborhoods
+of the finitely many return times the graph stays off the diagonal
+for this state and, by compactness, in a sufficiently small neighborhood
+of it. Endpoints on the wall are separated from the interior support.
+A finite refinement gives the required space and time partitions.
+
+On the chosen interior support take a smooth partition of the unit
+cosphere by squares, with one complementary square of arbitrarily
+small integral. Quantize it using a frequency cutoff equal to one
+near the unit shell, with parameter $R^{-1}$. On that shell the
+sum of the adjoint products differs from the identity by $O(R^{-1})$
+in operator norm. Interior elliptic localization and the unit-band
+bound make its trace error $o(R^{d-1})$. For a square $Q^*Q$, the positive short-time
+interior majorant applied to
+$\sum_j\norm{Qu_j}^2 k(R-\sqrt{\lambda_j})$ bounds its normalized
+band contribution in the limit superior by a constant times
+$\int_{S^*M}|\sigma(Q)|^2\dd L$. The time for the majorant depends
+only on the distance of the given support from the boundary.
+Translated unit bands and Schwartz decay give the same control for
+$f$. The cutoffs are held fixed in the frequency limit, so large
+derivatives enter only lower-order errors. We may now let the lost
+measure tend to zero. Smooth weights follow by polarization.
+
+\smallskip\noindent
+\emph{Transport on a regular tube.}
+Fourier inversion inserts $e^{itR}e^{-it\sqrt H}$. The reflected
+Fourier integral construction on a regular tube uses the eikonal
+equation for $|\xi|_g$ and half-density transport along the geodesic.
+For the geometric construction and sign convention see
+\cite[Theorem 5.1 and Lemma 5.3(iii)]{JSS}. The incident and outgoing
+phases agree on a transverse wall. The value row reverses the amplitude,
+and the opposite normal momenta give equal amplitudes in the derivative
+row. The normal connection and $\beta$ enter only the lower orders of
+that row. Transport adds $iA(\dot\gamma)$ times the amplitude, yielding
+the circulation in \eqref{eq:phase}.
+
+To use this parametrix for the variational operator, one can propagate
+cosine and sine data along successive tubes, using interior elliptic
+functional calculus for the positive-frequency initial data. Nested
+cutoffs allow the transport equations to be solved to arbitrary order
+on the initial microsupport. At the wall all residual traces are on
+smooth pure patches, where they can be lifted with an arbitrarily
+small error by taking enough terms. The wave energy estimate and
+Duhamel's formula for the actual evolution control the remaining error.
+For example, with $h=R^{-1}$ write the localized trace cyclically as
+$\operatorname{Tr}(Q e^{-it\sqrt H} Q^*)$ with compact phase support.
+Propagate the right factor to operator error $O_N(h^N)$, uniformly
+on the fixed time interval. The left factor has trace norm $O(h^{-d})$,
+as follows by factoring through two compact phase cutoffs of
+Hilbert--Schmidt norm $O(h^{-d/2})$ modulo a rapidly decreasing
+smooth kernel. The error in the trace is therefore $O_N(h^{N-d})$.
+This procedure needs no description of the diffracted front at $\Sigma$.
+
+\smallskip\noindent
+\emph{Reduction in time and radial frequency.}
+Insert a smooth frequency cutoff about $R$ by Schwartz decay. In a
+generating chart write $\eta=Rs\vartheta$, with $\vartheta$ unit at
+$x$. Homogeneity of the generating function $\phi$ makes the phase
+on the trace diagonal
+\[
+ R[t+sG(t,x,\vartheta)],\qquad
+ G(t,x,\vartheta)=\phi(t,x,\vartheta)-x\cdot\vartheta .
+\]
+At a return $G=0$ by Euler's identity and $G_t=-1$ by the eikonal
+equation. The critical equations $G=0$, $1+sG_t=0$ have a unique
+nearby solution $t=t_*(x,\vartheta)$, $s=-1/G_t$. The Hessian in
+$(t,s)$ is
+\[
+       \begin{pmatrix}sG_{tt}&G_t\\G_t&0\end{pmatrix}.
+\]
+Its determinant is $-G_t^2$ and its signature is zero.
+Stationary phase gives $2\pi/(R|G_t|)$ with remaining phase $Rt_*$,
+starting from the prefactor $R^d/(2\pi)^{d+1}$.
+
+A critical point of $t_*$ is exactly a return. Indeed the angular
+equations and $G=0$ give the full derivative in the covector variable
+by homogeneity. The derivative of the unit frame in $x$ then
+contributes nothing, and the position equation matches the final
+covector. On this set the residual parameters are the actual initial
+unit state. In particular null exceptional returns are still null.
+The mixed generating determinant has modulus one almost everywhere
+on the return set and $s=1$ there. The resulting density is
+$\psi\,\dd L$ times the transport in \eqref{eq:phase} and
+$\widehat f(t_*)$.
+
+On the open noncritical set exhaust by compact cutoffs and integrate
+by parts. The absolute integral of the part left over \emph{in that
+open set} can be made arbitrarily small because the reduced amplitude
+is bounded. On the critical set itself integrate directly, separating
+the measurable pieces where $t_*=k\pi$. Each has constant oscillatory
+factor $e^{ik\pi R}$. Charts disjoint from the diagonal give rapid
+decay. This proves \eqref{eq:window}, with the normalization checked
+at zero by $(2\pi)^{-d}C_0^\psi=d a_\psi$.
+\end{proof}
+
+At identity differential the geometric symbol in a common identity
+chart is scalar. Half-density transport has unit modulus and changes
+of real phase chart supply signature factors $e^{i\pi j/4}$,
+$j\in\Z$. In particular $m_t^8=1$ there. The scalars multiply on
+iteration, since composition at identity differential has zero
+additional signature. The reflection signs have the same
+multiplicativity.
+
+\subsection{Removing the smoothing}\label{sec:sharp}
+Fix an even nonnegative Schwartz kernel $k_*$ of mass one, positive
+near zero, with smooth Fourier transform supported in $(-\pi,\pi)$.
+Use the subscript $*$ also for its primitive. For a fixed weight away
+from $\Sigma$, first apply \eqref{eq:short} patchwise with sufficiently
+small time support. The even cosine argument of \secref{sec:tube}
+localizes the symmetric smoothed interval. The opposite frequency
+endpoint contributes a rapidly decreasing tail in converting it to
+the one-sided primitive. The difference between each such primitive
+and $K_*$ is odd Schwartz with Fourier transform vanishing on $\pi\Z$.
+By \eqref{eq:window} all these changes cost $o(R^{d-1})$ in total.
+Use \eqref{eq:tube} on the omitted tube and let $\delta$ tend to zero.
+This gives the two-term formula for the global $K_*$.
+
+For any even nonnegative Schwartz kernel $k$ of mass one with
+$\widehat k\in C_c^\infty$, the Fourier transform of $K-K_*$ is
+$(\widehat k-\widehat k_*)/(it)$ away from zero and vanishes at zero.
+Thus \eqref{eq:window} gives
+\begin{equation}\label{eq:primitive}
+ \begin{aligned}
+ \sum_j K(R-\sqrt{\lambda_j})
+   &=aR^d+bR^{d-1}\\
+   &\quad+\frac{R^{d-1}}{(2\pi)^d}
+     \sum_{0\ne t\in\pi\Z} e^{itR}\frac{\widehat k(t)}{it}C_t(A)
+        +o_k(R^{d-1}).
+ \end{aligned}
+\end{equation}
+
+\paragraph{Lower-order data.}
+The forms with constant lower and upper extremes of $V,\beta$ on the
+same domain $\V$ bracket the given form. Both extremes have the same
+right-hand side in \eqref{eq:primitive}, so monotonicity of $K$
+proves the result for bounded $V,\beta$. Next take smooth
+$A_j\to A$ uniformly and put $\eps_j=\norm{A_j-A}_\infty$.
+The trace inequality gives a common shift $C_0$ such that
+\[
+ |Q_{A_j}(u)-Q_A(u)|
+ \le C\eps_j\norm u
+   \big(Q_A(u)+C_0\norm u^2\big)^{1/2}+\eps_j^2\norm u^2 .
+\]
+Interchanging the connections gives the reverse comparison with the
+other shifted form. Min--max after taking square roots bounds the
+displacement of each shifted frequency by $C'\eps_j$.
+Apply \eqref{eq:primitive} to the smooth approximants at
+$R\pm C'\eps_j$. After division of the error by $R^{d-1}$, take the
+limit superior as $R\to\infty$ and then let $j\to\infty$. The leading
+polynomial changes by $O(\eps_j)$ on this scale. There are only
+finitely many phases, and the change of each circulation is bounded
+by $|t|\eps_j$. This proves \eqref{eq:primitive} for the stated data.
+The same comparisons apply to the nonperiodic finite-regularity law.
+
+\paragraph{Necessity and sufficiency.}
+If \eqref{eq:weyl} holds, convolution in frequency with $k$ gives its
+first two terms since $k$ has zero first moment. The trigonometric
+polynomial left in \eqref{eq:primitive} is periodic and tends to zero,
+so all its coefficients vanish. For each prescribed $t$ one can
+dilate $k$ to have $\widehat k(t)\ne0$. This proves necessity.
+
+Conversely suppose the nonzero-time coefficients vanish. Take
+$k_T(u)=T k_*(Tu)$ for fixed $T\ge1$. The difference of smoothed
+counts at $R\pm2/T$ dominates a fixed positive constant times the
+mass in $[R-1/T,R+1/T]$. By \eqref{eq:primitive} the limit superior
+of this mass divided by $R^{d-1}$ is at most $C/T$, with $C$
+independent of $T$. Taking $T=1$ also gives a global unit bound
+$C(1+R)^{d-1}$. On successive intervals of width $1/T$ offset by
+$j/T$ from $R$, the difference between the step and $K_T$ is bounded
+by $C_N(1+|j|)^{-N}$. The normalized unit bound gives a summable
+majorant for $N>d+2$. Taking the limit superior at fixed $T$ and
+summing the shorter interval bounds gives error at most $C'/T$,
+including a possible endpoint atom. Let $T\to\infty$.
+This proves \eqref{eq:criterion} and the Euclidean and hyperbolic
+conclusions.
+
+\subsection{Repetitions and the hemisphere}\label{sec:hemisphere}
+Let $\Per$ denote all regular periodic states on a spherical table.
+Set $t_n=8\pi n!$. For a state of least period $k\pi$ the repetition
+number $8n!/k$ is eventually a multiple of eight. Work on the common
+conull set where the differential and composition conclusions hold
+at all eligible times. With $A=0$ the integrands of \eqref{eq:phase},
+extended by zero outside the fixed sets, converge almost everywhere
+to $\ind_{\Per}$. Dominated convergence gives
+\[
+                   C_{t_n}(0)\longrightarrow L(\Per).
+\]
+If $L(\Per)>0$, choose $n$ with
+$C_{t_n}(0)\ne0$. The function $s\mapsto C_{t_n}(sA)$ is entire since
+the circulation is bounded by $t_n\norm A_\infty$. Its real zeros
+have no finite accumulation point and contain all the admissible
+couplings.
+
+There is also a direct measure interpretation of the cancellation
+test. On the subset of least period $k\pi$ write $w(z)$ for the
+full unit phase in \eqref{eq:phase} at that period. Distribute the
+mass $\dd L(z)$ equally over the $k$ complex roots of $w(z)$, and
+integrate over $\Per$. The $n$th moment of this positive circle
+measure is $C_{n\pi}(A)$ for $n\ge1$. Indeed the root average is zero
+unless $k\mid n$, when it is $w(z)^{n/k}$. By uniqueness of Fourier
+coefficients, \eqref{eq:criterion} requires precisely a constant
+multiple of Haar measure. In particular the circulation modulo $2\pi$
+on each least-period set must be absolutely continuous with respect
+to angular measure. A null set of phases still has null preimage
+under taking $k$th powers, and the finitely many geometric and
+reflection factors preserve null sets. Thus countably many
+circulations force $L(\Per)=0$ if the law holds. For a smooth
+closed form the integral factors through the countable integral
+homology group. This proves \thmref{thm:fixed}.
+
+On the upper unit hemisphere in $\sph^2$ use colatitude $r$ and
+longitude $\theta$. Each flight has length $\pi$ and ends at the antipode
+of its departure point. The least flow period
+is $2\pi$. Write $y$ for boundary longitude, $p\in(-1,1)$ for
+tangential angular momentum and $u\in(0,\pi)$ for elapsed flight time.
+Then $\dd L=\dd y\,\dd p\,\dd u$ and $\sin^2r\,\dot\theta=p$.
+The geometric Neumann factor for one period is locally constant on
+the connected family before the face cuts, hence constant.
+Put $\sigma=-1$ on $\D$, $\sigma=1$ on $\Rob$, and
+\[
+ J_\sigma=\int_0^{2\pi}\sigma(y)\sigma(y+\pi)\dd y .
+\]
+For $A=s\sin^2 r\,d\theta$ the coefficient at $2\pi n$, up to a
+nonzero common factor for that $n$, is
+\[
+ \int_0^{2\pi}[\sigma(y)\sigma(y+\pi)]^n\dd y
+       \int_{-1}^1 e^{2\pi i n s p}\dd p
+   =2\sinc(2\pi ns)
+          \begin{cases}J_\sigma,&n\text{ odd},\\2\pi,&n\text{ even},\end{cases}
+\]
+where $\sinc z=\sin z/z$ and $\sinc 0=1$.
+The tests at $n=1,2$ decide the entire sequence. Consequently
+\begin{equation}\label{eq:hemisphere}
+ \W\quad\Longleftrightarrow\quad
+ \begin{cases}
+  2s\in\Z\setminus\{0\},&J_\sigma\ne0,\\
+  4s\in\Z\setminus\{0\},&J_\sigma=0 .
+ \end{cases}
+\end{equation}
+For a single Dirichlet arc of length $\pi/2$ the signs disagree on
+a set of length $\pi$, giving the second alternative. Thus the
+placement of the two faces affects the cancellation test.
+
+\paragraph{Pure spectra.}
+For $s=1/2$ take specifically $V=-|A|^2$. The magnetic square then
+leaves the angular shift $-m$ on a spherical harmonic of order $m$.
+The eigenvalues are $\ell(\ell+1)-m$, with $\ell-m$ even for Neumann
+and odd for Dirichlet by equatorial reflection. The blocks are
+\[
+ \begin{array}{ll}
+ \text{Neumann}&\ell^2+2j,\quad 0\le j\le\ell,\\
+ \text{Dirichlet}&\ell^2+1+2j,\quad 0\le j<\ell .
+ \end{array}
+\]
+Before block $\ell$ the counts are $\ell(\ell+1)/2$ and
+$\ell(\ell-1)/2$, respectively. For $\ell^2\le\lambda<(\ell+1)^2$
+the partial block contributes $(\lambda-\ell^2)/2+O(1)$.
+This yields $\lambda/2\pm\sqrt\lambda/2+O(1)$, respectively.
+For the zero-field Laplacian with $A=0$ and $V=0$, the
+Neumann block instead has multiplicity $\ell+1$ at $\ell(\ell+1)$.
+For the behavior of pure Robin clusters see \cite{PushW,RW}.
+
+\paragraph{The split equator.}
+Take $A=0$ and $V=0$ and impose Dirichlet and Neumann conditions on
+opposite semicircles. The exact spectrum is equivalently the zeta sum
+in \cite[p.~11, just before (23) in the preprint]{Dowker}.
+Use the two interface points as poles, so $0<\varphi<\pi$ in the new
+longitude. For $\mu=n+1/2$ and $j,n\ge0$ separation gives
+\[
+       \sin(\mu\varphi)(\sin r)^\mu C_j^{\mu+1/2}(\cos r),
+       \qquad \lambda=(j+\mu)(j+\mu+1),
+\]
+where $C_j^\alpha$ is the Gegenbauer polynomial. The singular polar
+power $r^{-\mu}$ has infinite form energy. Completeness follows from
+the mixed interval basis and polynomial density for the weight
+$(1-z^2)^\mu\dd z$, $z=\cos r$. There are $\ell+1$ pairs $j+n=\ell$.
+The jump at $\lambda_\ell=(\ell+1/2)(\ell+3/2)$ has order
+$\sqrt{\lambda_\ell}$ although $b=0$.
+
+A bounded scalar potential moves each ordered eigenvalue by at most
+$\norm V_\infty$ by min--max. Counts at
+$\lambda_\ell\pm(\norm V_\infty+1)$ thus differ by at least $\ell+1$.
+A two-term polynomial with any constant boundary coefficient changes
+by $O(1)$ across this interval. The obstruction survives even when
+the exact multiplicities split.
+
+\section{Deflection in the disk and the sharp modulus}\label{sec:radial}
+
+\subsection{A uniform twist estimate}\label{sec:twist}
+Assume throughout this section that $\norm B_\infty<1/4$.
+Write $p=X\wedge v$ at departure, $s=\sqrt{1-p^2}$ and $\theta$
+for the boundary angle. Along a unit flight let $r=|X|$ and set
+\[
+ \begin{aligned}
+ m&=X\wedge v=p+\Phi(r)-\Phi(1),& u&=X\cdot v,\\
+ u^2&=r^2-m^2,& \dot u&=1-B(r)m=:\mathfrak d .
+ \end{aligned}
+\]
+Indeed $\dot m=B(r)u=\dot\Phi(r)$. Since $|m|\le r\le1$, we have
+$\mathfrak d\ge3/4$. No trajectory stays in the disk for all positive time,
+as $|u|\le1$ there. The flight passes from $u=-s$ to $u=s$ with one
+radial minimum $a_0$ at $u=0$. The radius on either half is determined
+by $u^2$ since $(r^2-m(r)^2)'=2r\mathfrak d$. Specular reflection preserves
+$p$. The collision map therefore has the form
+\begin{equation}\label{eq:deflection}
+ (\theta,p)\longmapsto(\theta+\Delta(p),p),\qquad
+ \Delta(p)=2\arccos p+2\int_0^s\frac{B(r)}{1-B(r)m}\dd u .
+\end{equation}
+To fix the lift, the velocity angles relative to the radial directions
+at departure and arrival can be chosen as $\pi-\arcsin p$ and
+$\arcsin p$. Add their difference to the total bending of the
+velocity, continuing from zero field. For $B=c$ constant this gives
+\begin{equation}\label{eq:constantangle}
+         \Delta_c(p)=2\arg(p-c+i\sqrt{1-p^2}),\qquad 0<\arg<\pi .
+\end{equation}
+For example, from $(1,0)$ the center of the Larmor circle for $c\ne0$
+is $(1-p/c,-s/c)$. Its radial line bisects the two impacts, giving
+\eqref{eq:constantangle} with this continuous choice of argument.
+
+\begin{lemma}\label{lem:twist}
+For a smooth radial field, $\eps=\norm B_\omega<1/4$ and $I_\omega$
+finite, there is an absolute constant $C$ such that
+\begin{equation}\label{eq:twist}
+       \left|\Delta'(p)+\frac2s\right|
+               \le \frac{C\eps}{s}(1+I_\omega),\qquad -1<p<1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $a_0>0$. At fixed $u$ the identities
+$r r_p=m m_p$ and $m_p=1+rB r_p$ give
+\[
+ r_p=\frac{m}{r\mathfrak d},\qquad m_p=\frac1{\mathfrak d},\qquad
+ \partial_p\!\left(\frac{B}{\mathfrak d}\right)
+       =\frac{mB'(r)/r+B(r)^2}{\mathfrak d^3}.
+\]
+Differentiating the endpoint in \eqref{eq:deflection} costs
+$O(\eps/s)$, and the $B^2$ term is $O(\eps^2)$. Before doubling,
+the remaining term, using $\dd u=r\mathfrak d\dd r/u$, is
+\[
+        \int_{a_0}^1\frac{B'(r)}{\mathfrak d^2}\frac m u\dd r,\qquad
+              u=\sqrt{r^2-m(r)^2}.
+\]
+Write $F=B/\mathfrak d$ as a function of $r$ at fixed $p$. Then
+$F'=(B'+B^2m')/\mathfrak d^2$ with $m'=rB$. Since
+$u^2\asymp r^2-a_0^2$, replacing $B'/\mathfrak d^2$ by $F'$ costs at most
+\[
+ C\eps^3\int_{a_0}^1 \frac{r^2}{\sqrt{r^2-a_0^2}}\dd r
+ \le C\eps^3.
+\]
+For $t=r-a_0>0$ we have
+\[
+ |F(r)-F(a_0)|\le C\eps(\omega(t)+t),\qquad
+ |m/u|\le Ct^{-1/2},\qquad |(m/u)'|\le Ct^{-3/2}.
+\]
+The last estimate uses $u'=r\mathfrak d/u$ and $|m|\le r$.
+Integrate by parts after subtracting $F(a_0)$. The lower boundary
+term vanishes by smoothness for each field. The upper one is
+$O(\eps/s)$ by the sup norm, since $u(1)=s$. The integral is bounded
+by $C\eps\int_0^1(\omega(t)+t)t^{-3/2}\dd t$. This proves
+\eqref{eq:twist}. Smooth dependence of the transverse first hit in
+Cartesian coordinates extends the bound to the center-crossing
+flight without differentiating the radius at zero.
+\end{proof}
+
+The factor $1/s$ in \eqref{eq:twist} matches the size of the free
+twist all the way to grazing. For sufficiently small $\eps$ the
+derivative is strictly negative. The endpoint values are $2\pi$ and $0$.
+Each nonzero rational rotation modulo $2\pi$ occurs on just one circle, and the off-diagonal
+entry of the derivative of the $q$th iterate is $q\Delta'(p)$.
+Thus the periodic set is null on the section and in its suspension.
+The zero measure in \thmref{thm:decay} therefore gives
+\eqref{eq:scaled}. At speed $v_0$ the effective unit-speed curvature
+is $B/v_0$. In particular a fixed smooth radial profile eventually
+has strict twist, by taking $\omega(t)=t$.
+
+\subsection{Inverting the deflection on a radial shell}\label{sec:inverse}
+To create an interval of periodic rays we will change the deflection
+on a small interval of momenta. The turning radius moves with the
+unknown field. A coordinate defined from the turning equation puts
+the singular endpoint of the integral at a prescribed point.
+
+For $-1<p<1$ with $p>\Phi(1)$ put
+\[
+ x=1-p,\qquad t=1-r-\int_r^1 y B(y)\dd y,\qquad
+ m_x(r)=1-x+\Phi(r)-\Phi(1).
+\]
+The map from $r$ to $t$ has derivative $-(1-rB(r))<-3/4$.
+Its inverse $r(t)$ satisfies $r(0)=1$ and
+$-r'(t)=1/(1-r(t)B(r(t)))$. For $0\le t\le x<1-\Phi(1)$ we have
+\[
+ r(t)-m_x(r(t))=x-t,\qquad m_x(r(x))=r(x)>0 .
+\]
+As a function of the radius, $r-m_x(r)$ has derivative $1-rB(r)>3/4$.
+Thus $r(x)$ is a simple turn for $x>0$. At $x=0$ we use the grazing
+limit.
+
+\paragraph{The kernel for a signed field.}
+Fix a smooth background $B_0$ of either sign with
+$\norm{B_0}_\infty<1/4$ and choose $0<L<1-\Phi_0(1)$. For the moment
+write $B,\Phi,r$ for the background quantities. Even if $m_x(1)$
+is negative, the derivative of $r+m_x(r)$ is $1+rB(r)>3/4$.
+Since $r(t)\ge r(x)\ge r(L)>0$, we obtain on the entire triangle
+$0\le t\le x\le L$
+\[
+ \boxed{\quad 2r(t)-(x-t)=r(t)+m_x(r(t))
+               \ \ge\ 2r(x)\ \ge\ 2r(L)>0 .\quad}
+\]
+For instance, $B=-1/8$ permits $x=33/32$, with $m_x(1)=-1/32$.
+Because $L$ may exceed one, in norms on $[0,L]$ we extend
+$\omega$ by $\omega(s)=\omega(1)$ for $s>1$. This extension is
+concave and increasing in the weak sense.
+
+Set $g=-r'-1$ and $E(x)=(\Delta(1-x)-2\arccos(1-x))/2$.
+In \eqref{eq:deflection} the bending integral is
+$\int_{r(x)}^1 Br\,\dd r/u$. Using $rB/(1-rB)=g$ and the two factors
+of $u^2$ gives the exact equations
+\begin{equation}\label{eq:abel}
+ \begin{aligned}
+ E(x)&=\int_0^x\frac{g(t)}{\sqrt{x-t}\sqrt{2r(t)-(x-t)}}\dd t,\\
+ r(t)&=1-t-\int_0^t g(s)\dd s,\qquad
+ B(r(t))=\frac{g(t)}{r(t)(1+g(t))}.
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}[Local inversion]\label{lem:inverse}
+Define $\Ab f(x)=\int_0^x f(t)(x-t)^{-1/2}\dd t$.
+Let $E_0$ be the deflection data of the background. If a smooth
+$G$ on $[0,L]$ vanishes near zero and $\norm{(\Ab G)'}_\omega$
+is sufficiently small, then $E_0+G$ is realized on $[0,L]$ by a
+smooth profile on the corresponding radial interval. On every fixed
+$[r_0(L)+\delta,1]$, $\delta>0$, within that interval,
+\[
+       \norm{B-B_0}_\omega\le C_\delta\norm{(\Ab G)'}_\omega .
+\]
+The profile agrees with the background up to the first change in the
+data, proceeding inward from the wall.
+\end{lemma}
+
+\begin{proof}
+Apply $\Ab$ to \eqref{eq:abel}. Interchanging integrals and setting
+$s=t+v(x-t)$ in the inner integral gives
+\[
+ \Ab E(x)=\int_0^x g(t)K(r(t),x-t)\dd t,\qquad
+ K(r,z)=\int_0^1\frac{\dd v}{\sqrt{v(1-v)}\sqrt{2r-vz}} .
+\]
+Since $K(r,0)=\pi/\sqrt{2r}$, differentiation gives
+\begin{equation}\label{eq:volterra}
+ g(x)=\frac{\sqrt{2r(x)}}{\pi}
+ \left((\Ab E)'(x)-\int_0^x g(t)K_z(r(t),x-t)\dd t\right).
+\end{equation}
+The signed-field bound keeps all derivatives of the kernel bounded
+on a compact neighborhood of the background triangle. On a sufficiently
+small uniform ball about $g_0$, both $r$ and $1+g$ are bounded away
+from zero and the kernel remains in that neighborhood.
+
+Write $\mathcal T_E g$ for the right side of \eqref{eq:volterra}.
+Each occurrence of $r$ depends on $g$ through a primitive. Hence for
+fixed data close to the background,
+\[
+ |\mathcal T_E g_1(x)-\mathcal T_E g_2(x)|
+       \le C\int_0^x |g_1(t)-g_2(t)|\dd t .
+\]
+In the norm $\sup_{[0,L]}e^{-Mx}|g(x)|$ this gives contraction constant
+$C/M$. Choose $M>2C$ and a closed weighted ball about $g_0$ inside the
+uniform ball. For $\norm{(\Ab G)'}_\infty$ sufficiently small the map
+preserves that ball. Contraction and equivalence of norms give a
+unique nearby solution and
+$\norm{g-g_0}_\infty\le C\norm{(\Ab G)'}_\infty$. Uniqueness on an
+initial subinterval gives the agreement assertion.
+
+Let $R_g$ denote the integral term in \eqref{eq:volterra}. Its
+derivative is
+\[
+ R_g'(x)=g(x)K_z(r(x),0)
+            +\int_0^x g(t)K_{zz}(r(t),x-t)\dd t .
+\]
+Thus $\norm{R_g-R_{g_0}}_{C^1}+\norm{r-r_0}_{C^1}
+\le C\norm{g-g_0}_\infty$. The background is smooth and
+$\omega(s)\ge\min(s,1)\omega(1)$ on the bounded interval. Product
+estimates in \eqref{eq:volterra} now give
+$\norm{g-g_0}_\omega\le C\norm{(\Ab G)'}_\omega$.
+The equation bootstraps to smoothness. At the initial endpoint it is $(\Ab E)'$ that is smooth, by the
+formula for the background and the vanishing of the change there.
+The data $E$ themselves can have a square-root term.
+
+Inverting the radius maps gives uniformly Lipschitz maps $t,t_0$
+on the common shorter interval. Their $C^1$ difference is
+$O(\norm{g-g_0}_\infty)$. Indeed compare $g(t(r))$ first with
+$g_0(t(r))$, then use the derivative of the smooth background to
+compare with $g_0(t_0(r))$. For the fields first compare the two
+pullbacks in \eqref{eq:abel} at the same parameter. Compose their
+difference with $t$ and estimate the displacement of the smooth
+background by the preceding $C^1$ bound. Concavity gives
+$\omega(Cs)\le\max(1,C)\omega(s)$ and proves the asserted norm
+estimate. Finally \eqref{eq:volterra} recovers the identity for
+$\Ab E$ since both primitives vanish initially. The beta integral
+$\Ab^2 f(x)=\pi\int_0^x f(s)\dd s$ proves injectivity and recovers
+\eqref{eq:abel}.
+\end{proof}
+
+Reserve a margin in $L$ beyond the desired turns. Taper the physical
+change by a fixed smooth cutoff below the smallest desired radius,
+within the interval of inversion, and extend by the background to the
+center. This multiplies the norm estimate by at most a fixed constant.
+Only the difference $\Phi(r)-\Phi(1)$ enters the path from the wall,
+so the retained flights are unaffected. In particular one may confine
+a change to any prescribed shell about a background turn. Start the
+data change after entering the shell and solve far enough past the
+desired turn to taper before leaving the shell inward.
+
+\subsection{Small changes with an exact central interval}\label{sec:modulus}
+Assume now that $I_\omega=\infty$. We need to remove an entire slope
+at a point while making the inverse data small. For
+$\omega(t)=\sqrt t$ a single rescaled cutoff gives only a bounded
+seminorm. We distribute the change among many scales, all agreeing on
+a common interval.
+
+\begin{lemma}\label{lem:cut}
+Let $x_0\in(0,L)$ and let $D$ be smooth near $x_0$, with $D(x_0)=0$.
+In every neighborhood of $x_0$ there are smooth changes $G$ supported
+there, equal to $D$ on a smaller open interval about $x_0$, with
+$\norm{(\Ab G)'}_\omega$ arbitrarily small.
+\end{lemma}
+\begin{proof}
+Let $\ell_j=2^{-j}$, $j\ge0$, and let $W$ be the piecewise linear
+interpolant of $\omega$ at these nodes and at zero. Write
+\[
+ s_j=\frac{\omega(\ell_j)-\omega(\ell_{j+1})}{\ell_j-\ell_{j+1}},
+ \qquad b_j=\ell_j(s_j-s_{j-1})\quad(j\ge1).
+\]
+Concavity gives $b_j\ge0$, and
+\[
+        W(t)=s_0t+\sum_{j\ge1}b_j\min(1,t/\ell_j).
+\]
+Indeed the slopes telescope on each interval, and integration from
+zero using nonnegativity proves the formula and summability of the
+$b_j$. Also $\omega/2\le W\le\omega$ on $[0,1]$ because
+$\omega(\ell_{j+1})\ge\omega(\ell_j)/2$. Integrating a single factor
+$\min(1,t/\ell_j)$ against $t^{-3/2}$ from zero to one gives
+$4/\sqrt{\ell_j}-2$. It follows that
+$\sum_{j\ge1} b_j/\sqrt{\ell_j}=\infty$.
+
+Choose $\chi\in C_c^\infty((-1,1))$ equal to one on $[-1/2,1/2]$,
+and start at a scale $J$ fine enough to remain in the prescribed
+neighborhood. Set
+\[
+ G_j(x)=D(x)\chi((x-x_0)/\ell_j),\qquad
+ H_j=(\Ab G_j)'=\Ab G_j' .
+\]
+The assumption $D(x_0)=0$ gives $\norm{G_j'}_\infty\le C$ and
+$\norm{G_j''}_\infty\le C/\ell_j$. The one-sided kernel integrates
+to at most $C\sqrt{\ell_j}$ on any interval of length $2\ell_j$,
+also for evaluation beyond the support. Differentiation commutes
+with $\Ab$ here since the inputs vanish near zero. Hence
+\[
+ \norm{H_j}_\infty\le C\sqrt{\ell_j},\qquad
+ \norm{H_j'}_\infty\le C/\sqrt{\ell_j},\qquad
+ |H_j(x)-H_j(y)|\le C\sqrt{\ell_j}
+                 \min(1,|x-y|/\ell_j).
+\]
+For $S_N=\sum_{j=J}^N b_j/\sqrt{\ell_j}>0$ take
+\[
+       G=S_N^{-1}\sum_{j=J}^N (b_j/\sqrt{\ell_j})G_j .
+\]
+It equals $D$ on $|x-x_0|\le\ell_N/2$. The uniform bound for
+$(\Ab G)'$ is $C\sum_j b_j/S_N$, and the increment over distance
+$t\le1$ is at most $CW(t)/S_N$. For larger increments use the uniform
+bound. Both parts of the norm tend to zero as $N\to\infty$.
+\end{proof}
+
+\subsection{Which lists of periods can coexist?}\label{sec:periods}
+An annulus of least period $q$ has a constant rotation number
+with reduced denominator $q$. Continuity gives this constancy even if
+one starts with an arbitrary connected open set of $q$-periodic states.
+
+\paragraph{The restriction from smoothness.}
+The lift $\Delta(p)$ is smooth for $-1<p<1$ by transversality.
+Moreover $\Delta(\cos v)$ extends smoothly to $0\le v\le\pi$.
+Near either endpoint put $u=y\sin v$ in \eqref{eq:deflection}.
+The equation for $r$ has derivative $2r\mathfrak d$ in $r$ on the
+left of $r^2-m^2=u^2$, uniformly positive near the wall. The integral
+therefore has smooth integrand on $0\le y\le1$ and prefactor $\sin v$.
+This also gives the endpoint values $0,2\pi$ of the lift.
+
+Choose one point $v_q$ inside a constant interval for each prescribed
+$q\le X$. At each such point all positive derivatives vanish.
+Distinct reduced fractions with denominators at most $X$ differ by at
+least $X^{-2}$. Taylor's theorem for every integer $n\ge1$ gives
+\[
+   X^{-2}\le
+   |\Delta(\cos v_q)-\Delta(\cos v_{q'})|/(2\pi)
+        \le C_n|v_q-v_{q'}|^n\qquad(q\ne q').
+\]
+Packing in $[0,\pi]$ gives $O_n(X^{2/n})$ points, proving
+\eqref{eq:sparse}. The argument even applies to positive-measure
+sets of a given least period. One of the finitely many reduced
+rotations modulo one then has a positive-measure level. At an interior
+accumulation point all derivatives vanish, since a first nonzero
+Taylor coefficient would isolate the point in the level.
+This restriction concerns every smooth field with $\norm B_\infty<1/4$.
+
+\paragraph{Finite lists.}
+Start from a sufficiently small constant $c>0$. By
+\eqref{eq:constantangle},
+\[
+ \Delta_c'(p)=\frac{-2(1-cp)}{\sqrt{1-p^2}(1-2cp+c^2)}<0,\qquad
+ \Delta_c(c)=\pi .
+\]
+Each $2\pi/q$ with $q\ge2$ occurs at a distinct $p_q\ge c>\Phi_c(1)=c/2$.
+In particular $p_2=c$ lies strictly on the required branch. Choose
+disjoint neighborhoods of the finitely many $x_q=1-p_q$ and a
+common $L$ with positive margins. In each apply Lemma~\ref{lem:cut} with
+\[
+              D_q(x)=\tfrac12(2\pi/q-\Delta_c(1-x)).
+\]
+Sum the changes and apply Lemma~\ref{lem:inverse} once, followed by
+the inward cutoff. All errors can be made arbitrarily small compared
+with $c$ and the chosen margins. This preserves positivity, keeps the
+norm below the prescribed bound and preserves the branch on the target
+intervals. On their smaller open cores the true collision map rotates
+by $2\pi/q$, of least period $q$.
+
+\paragraph{Infinite lists.}
+Write the prescribed periods as $q_1<q_2<\cdots$. By
+\eqref{eq:sparse}, $j^m/q_j\to0$ for every $m>0$.
+The rotations $2\pi/q_j$ would accumulate at grazing, where the
+lift has derivative $2/(1-B(1))$ at $v=0$ by \eqref{eq:deflection}.
+Indeed $\Delta$ stays strictly between $0$ and $2\pi$ in the interior
+since its bending term is bounded by $2\sin v/3$. We let the
+rotation numbers accumulate at $1/2$ instead. For $q\ge5$ set
+\[
+ b(q)=\begin{cases}
+ (q-1)/2 & q\text{ odd},\\
+ q/2-1 & 4\mid q,\\
+ q/2-2 & q\equiv 2\pmod 4 .
+ \end{cases}
+\]
+In each case $\gcd(b(q),q)=1$ and $0<1/2-b(q)/q\le 2/q$.
+
+First make a period-two interval in the data, supported near $x_2$
+and separated from all $x_q$ for $q\ge3$. Keep $L>x_2$ fixed.
+Inside this interval reserve a smaller open interval of unchanged
+rotation $\pi$. In the remainder choose disjoint intervals
+$(y_j-d_j,y_j+d_j)$, $d_j=d/j^2$, with closures accumulating only
+at one interior point of the period-two interval. This is possible
+by taking $d>0$ sufficiently small. Add to the half-angle data
+\[
+     \sum_{j\ge J}\pi\big(b(q_j)/q_j-1/2\big)
+                        \chi((x-y_j)/d_j).
+\]
+The $C^m$ norms of the summands are $O_m(j^{2m}/q_j)$, summable for
+every $m$. Thus the sum is smooth even at the accumulation point and
+its $C^2$ norm tends to zero as $J\to\infty$. For a change $G$ supported
+away from zero, $\norm{(\Ab G)'}_\omega\le C_{L,\omega}\norm G_{C^2}$ by
+commuting both derivatives with $\Ab$ and using concavity. Choose $J$
+large and then handle the finitely many remaining $q_j\ge3$ at their
+original $x_{q_j}$, away from the period-two construction. The total
+inverse-data norm can be made as small as required, since the initial
+flattening, the tail and the finite remainder can each be given a
+third of the allowed error. All desired turns have $x<L$ with a
+common inward margin. A single inversion and cutoff now realize the
+whole list. The unaltered part at period two also covers $2\in\mathcal Q$.
+
+Each annulus has positive $\dd\theta\,\dd p$ area and positive suspension
+volume. Transversality and nontrapping follow from \secref{sec:twist}.
+In every example there is at least one interval with angle $2\pi/q$.
+We use just this interval in \secref{sec:quasi}.
+
+\subsection{One profile at unbounded speeds}\label{sec:speeds}
+Fix $q\ge2$, $r_*=\cos(\pi/q)$ and $s_*=\sin(\pi/q)$. Start with a
+small positive constant profile. At any finite stage the current
+profile $B_0$ is smooth and positive. Write $\tau=1/v_0$ for reciprocal
+speed. By the implicit function theorem in Cartesian flight coordinates
+there is a smooth $p(\tau)$ near $p(0)=r_*$ giving angle $2\pi/q$ for
+the effective field $\tau B_0$. Differentiating \eqref{eq:deflection}
+at zero gives
+\[
+ p'(0)=s_*\int_0^{s_*} B_0(\sqrt{r_*^2+u^2})\dd u
+       =s_*\int_{r_*}^1 \frac{rB_0(r)}{\sqrt{r^2-r_*^2}}\dd r .
+\]
+The positive-branch turning equation
+$p(\tau)=a_0(\tau)+\tau\int_{a_0(\tau)}^1 rB_0(r)\dd r$ yields
+\[
+ a_0'(0)=\int_{r_*}^1 rB_0(r)
+          \left(\frac{s_*}{\sqrt{r^2-r_*^2}}-1\right)\dd r>0 .
+\]
+When $q=2$, extend the smooth profile across zero in this implicit
+scalar equation. Its derivative gives
+$a_0'(0)=\int_0^1(1-r)B_0(r)\dd r>0$, so the solution for small
+positive $\tau$ indeed lies on the positive branch.
+
+Choose successively decreasing $\tau_j<2^{-j}$. At each step place
+the new turn in a shell strictly above $r_*$ and strictly inside the
+inner radius of the preceding shell, with disjoint closures tending
+to $r_*$. Apply the local construction to the effective background
+$\tau_j B_0$, using its current rotation in the definition of $D_q$.
+Make the effective change, including its cutoff, smaller in norm than
+$\tau_j\eps'2^{-j}$ and divide by $\tau_j$ to update the physical
+field. Retain an interval of momenta whose closed range of turns is
+inside the new shell. Later changes occur strictly inward, so these
+flights never see them.
+
+The physical changes are summable in the modulus norm. Taking
+$\eps'$ below half the initial constant preserves positivity, and the
+limit is locally a finite sum away from $r_*$. No assertion about
+uniqueness of arbitrary trajectories meeting $r_*$ is needed. The
+fixed one-form is continuous, so \thmref{thm:fixed} applies. This
+proves part (iii) of \thmref{thm:radial}.
+
+\section{A spectral obstruction from transverse impacts}\label{sec:quasi}
+
+The hemisphere shows why positive periodic measure alone cannot decide
+the spectral question. In the disk the rational interval gives an
+affine radial action. Its slope turns the two boundary traces into
+linear combinations of a function and its rotation. We use that
+relation on a space of dimension comparable to $h^{-1}$ and then
+compare two nearby values of $h$.
+
+\subsection{The radial action and the wall traces}
+Choose one of the constructed annuli of angle $\delta=2\pi/q$.
+The momentum to quantize is the canonical momentum
+$\eta=p-\Phi(1)>0$. Take a nondegenerate closed interval $I$ in the
+interior of this annulus in the $\eta$ coordinate and put
+\[
+ f_\eta(r)=1-\frac{(\eta+\Phi(r))^2}{r^2},\qquad
+ I_0(\eta)=\int_{a_0(\eta)}^1\sqrt{f_\eta(r)}\dd r .
+\]
+The unique turn stays uniformly away from zero and one. Indeed
+$r-\Phi(r)$ increases strictly, $\eta+\Phi(r)>0$ and
+$f_\eta'(a_0)=2(1-a_0 B(a_0))/a_0>0$. The endpoint term in the
+action derivative vanishes, and the differentiated singularity is
+integrable. Consequently
+\begin{equation}\label{eq:action}
+ \begin{aligned}
+ I_0'(\eta)&=-\int_{a_0}^1
+       \frac{\eta+\Phi(r)}{r^2\sqrt{f_\eta(r)}}\dd r
+       =-\frac{\Delta(p)}2=-\frac{\pi}{q},\\
+ I_0(\eta)&=K_0-\pi\eta/q,\qquad K_0>0 .
+ \end{aligned}
+\end{equation}
+The integral is the angular change on the outgoing half-flight.
+Since $\eta+\Phi(r)>0$, the velocity relative to the radius stays
+in $(0,\pi)$, so the angle agrees with the lift in
+\eqref{eq:deflection} without a winding ambiguity.
+
+For $m\in\Z$ with $\eta=hm\in I$, conjugate the radial kinetic
+operator on $e^{im\theta}$ by $r^{1/2}$ and subtract one. It becomes
+\[
+             -h^2\partial_r^2-f_\eta(r)-h^2/(4r^2).
+\]
+We construct smooth $v_m$ vanishing near zero, with norm in
+$L^2(r\dd r)$ bounded above and below, interior kinetic residual
+$O(h^2)$ in that space and traces
+\begin{equation}\label{eq:airy}
+ \begin{aligned}
+ v_m(1)&=\sin\alpha_m+O(h),&
+ h v_m'(1)&=P(hm)\cos\alpha_m+O(h),\\
+ \alpha_m&=K_0/h+\pi/4-m\pi/q,& P(\eta)&=\sqrt{f_\eta(1)} .
+ \end{aligned}
+\end{equation}
+All constants are uniform for $hm\in I$.
+
+Define an increasing variable $\zeta$, of the sign of $r-a_0$, by
+\[
+  \tfrac23|\zeta|^{3/2}
+     =\left|\int_{a_0}^r\sqrt{|f_\eta(s)|}\dd s\right|,\qquad
+  \zeta(\zeta')^2=f_\eta .
+\]
+Simplicity of the turn gives a smooth coordinate with derivative
+bounded away from zero on the allowed interval and a fixed distance
+into the forbidden region, uniformly in $\eta$. Use
+\[
+ v_m(r)=\sqrt{\pi}\,h^{-1/6}f_\eta(1)^{1/4}r^{-1/2}
+           (\zeta')^{-1/2}\Ai(-\zeta/h^{2/3}),
+\]
+with a smooth cutoff a fixed small distance on the forbidden side.
+For $a_1=(\zeta')^{-1/2}$ one has
+$2a_1'\zeta'+a_1\zeta''=0$. After conjugation the Airy equation
+therefore leaves the multiplier $-h^2(a_1''/a_1+1/(4r^2))$ on the
+uncut solution. Cutoff errors are exponentially small.
+The Airy asymptotics \cite[(9.7.5)--(9.7.6), (9.7.9)--(9.7.10)]{Airy}
+give \eqref{eq:airy} by \eqref{eq:action} and the bound
+$|v_m|\le C(h^{2/3}+|r-a_0|)^{-1/4}$. Its square is uniformly
+integrable. On a common allowed collar away from the turn, the
+squared sine has a positive integral bounded below, by integrating
+its double-angle term by parts. This proves the norm and residual
+estimates.
+
+\subsection{Cyclic matching of the two faces}\label{sec:cyclic}
+Choose a small open angular arc $U$ whose $q$ closed translates by
+$j\delta$, $0\le j<q$, are disjoint and lie strictly inside individual
+faces. The finitely many preimages of the interface can be avoided.
+Put $e_j=1$ for a Dirichlet translate and $e_j=-1$ for a Robin
+translate. Choose $|\xi|=1$ with $\xi^q=\prod_{j=0}^{q-1}e_j$
+and $\alpha\in\R$ with $e^{2i\alpha}=\xi$. Along the sequence
+\begin{equation}\label{eq:sequence}
+            h=\frac{K_0}{\pi n+\alpha-\pi/4},\qquad n\to\infty ,
+\end{equation}
+we have $e^{2i\alpha_m}=\xi e^{-im\delta}$. Thus on functions of
+angle the multiplier $e^{2i\alpha_m}$ is
+$Tf(\theta)=\xi f(\theta-\delta)$.
+
+Extend a seed on $U$ to the translates with constants
+$a_j=e_j\xi a_{j-1}$ cyclically, starting at $a_0=1$, and by zero
+elsewhere. Consistency follows from $\xi^q\prod e_j=1$. Then
+$Tf=e_j f$ on translate $j$. The identities
+\[
+ e^{i\alpha_m}\sin\alpha_m=\frac{e^{2i\alpha_m}-1}{2i},\qquad
+ e^{i\alpha_m}\cos\alpha_m=\frac{e^{2i\alpha_m}+1}{2}
+\]
+explain the sign choice. The leading trace $(Tf-f)/(2i)$ vanishes
+on $\D$, and the input $(Tf+f)/2$ to the normal momentum multiplier
+vanishes on $\Rob$. These signs prescribe zero sine and zero cosine,
+respectively, and hence are the negatives of the reflection signs.
+
+\paragraph{Dimension and angular concentration.}
+Use normalized angular measure. Take an interval $I'\Subset I^\circ$
+of positive length and a nonzero smooth $\chi$ supported strictly
+inside $U$, with $|\chi|\le1$. On the span of exponentials with
+$hm\in I'$, of dimension $d_h\asymp h^{-1}$, compress multiplication
+by $|\chi|^2$. The compression has spectrum in $[0,1]$ and trace
+$d_h\mu_\chi$, where $\mu_\chi=\norm{\chi}_2^2$. At least
+$d_h\mu_\chi/(2-\mu_\chi)$ eigenvalues are at least $\mu_\chi/2$,
+by bounding the remaining eigenvalues by that threshold. For $w$ in
+their spectral subspace, extend the seed $\chi w$ as above to $f$.
+Then $\norm f^2=q\norm{\chi w}^2\asymp\norm w^2$.
+
+Let $\Pi_I$ project onto the frequencies with $hm\in I$ and put
+$\widetilde f=\Pi_I f$. In the scaled Sobolev norm using derivatives
+$h\partial_\theta$, for all fixed nonnegative integers $k,N$,
+\[
+      \norm{(1-\Pi_I)f}_{H_h^k(\sph^1)}
+            \le C_{k,N}h^N\norm w .
+\]
+Indeed translations preserve frequency support. A frequency outside
+$I$ requires a Fourier shift of size at least $\dist(I',I^c)/h$ in
+the product with $\chi$. The weighted $\ell^1$ tail of the cutoff
+coefficients acting on $\ell^2$ gives the estimate on the entire
+subspace. Extend $P$ from $I$ to a smooth compactly supported
+multiplier on $\R$. By Fourier summation the kernel of $P(hD_\theta)$
+on separated closed sets is $O(h^N)$ for every $N$. The support of
+$(Tf+f)/2$ is separated from $\Rob$, so after applying this multiplier
+its $L^2(\Rob)$ norm is still $O(h^N)\norm w$ for every $N$.
+
+\subsection{Correcting the Cauchy data in a fixed collar}\label{sec:form}
+Form the interior function
+\[
+         u(r,\theta)=\sum_{hm\in I}
+              e^{i\alpha_m}\widetilde f_m v_m(r)e^{im\theta},
+\]
+where $\widetilde f_m$ denotes a Fourier coefficient. Write
+$L_h=hD+\A$ and let $K_h=L_h^*L_h$ denote the interior differential
+expression. Angular orthogonality bounds $\norm u$ above and below by
+constant multiples of $\norm w$, and $\norm{(K_h-1)u}$ by $Ch^2\norm w$.
+The desired Cauchy data are
+\[
+      g=(Tf-f)/(2i),\qquad l=P(hD_\theta)(Tf+f)/2 .
+\]
+Here $g$ is supported on a fixed compact subset of $\Rob$, possibly
+empty, and $\norm l_{L^2(\Rob)}=O(h^N)\norm w$ for every $N$.
+By \eqref{eq:airy} both errors
+\[
+       e_0=\gamma u-g,\qquad e_1=h\partial_r u|_{r=1}-l
+\]
+are $O(h)\norm w$ in $H_h^2(\sph^1)$, and their parts outside
+$\Pi_I$ are $O(h^N)\norm w$ in that norm for every $N$.
+
+Lifting errors of size $h$ in a layer of width $h$ would cost
+$h^{3/2}$ in the shifted form norm. To reach the scale $h^2$ we propagate
+the two errors together across a collar of fixed width. We record
+the elementary estimate used in both directions. Let $v$ and $F$ denote corresponding radial Fourier coefficients
+in mode $m$ of a function and its image under $K_h-1$. Put
+$Y=r^{1/2}v$ and $b_m=1-(hm+\Phi(r))^2/r^2+h^2/(4r^2)$. Then
+\[
+   -h^2Y''-b_mY=r^{1/2}F,\qquad
+   \mathcal E_m=|hY'|^2+b_m|Y|^2 .
+\]
+On any fixed collar where $b_m$ stays uniformly positive and bounded
+in $C^1$, differentiation gives
+\[
+  |(\sqrt{\mathcal E_m})'|\le C\sqrt{\mathcal E_m}+C|F|/h
+\]
+by regularization at zero. Thus between any two radii the size of
+$(v,hv')$ at either one is bounded by a constant times its size at
+the other plus $Ch^{-1}\norm F_{L^2}$ on the collar.
+
+For $hm\in I$ the turn is uniformly separated from the wall. Solve
+the homogeneous equation on a common such collar with Cauchy data
+$(\Pi_I e_0,\Pi_I e_1)$ at the wall, using the scaled derivative.
+The estimate and Parseval give $H_h^1$ norm $O(h)\norm w$.
+Multiply by a fixed radial cutoff equal to one near the wall and
+zero near the inner edge. Commuting through the cutoff costs
+$O(h^2)\norm w$ in $L^2$. For the complementary data use the same
+cutoff times $(1-\Pi_I)(e_0+(r-1)e_1/h)$, whose cost is negligible
+by the tail estimate. Subtracting both corrections produces a smooth
+$U$ with
+\begin{equation}\label{eq:correct}
+ \begin{gathered}
+   \gamma U=g,\qquad h\partial_\nu U=l,\qquad U\in\V,\\
+   \norm U\asymp\norm w,\qquad
+   \norm{(K_h-1)U}\le Ch^2\norm U,\qquad \norm g\le C\norm U .
+ \end{gathered}
+\end{equation}
+All operations are linear. The resulting subspace $\mathcal U_h$
+has dimension at least $c_0/h$ for some $c_0>0$.
+
+\subsection{Bounded Robin coefficients and spectral rank}\label{sec:rank}
+Multiplication by $\beta\in L^\infty$ can send the transverse
+frequencies of $g$ to grazing frequencies. We remove a small number
+of modes from the \emph{test function} instead. Choose a smooth
+angular cutoff $\chi_R$ supported strictly inside $\Rob$ and equal to
+one on the possible supports of $g$. Use zero if these are empty.
+For $0<\delta<1/4$ write
+\[
+      \mathcal G_h=\{m\in\Z:\bigl|\,|hm+\Phi(1)|-1\,\bigr|\le\delta\}.
+\]
+
+\begin{lemma}\label{lem:trace}
+For $z$ in the operator domain of $P_h$, put $F=(P_h-1)z$.
+If the Fourier coefficients of $\chi_R\gamma z$ vanish on
+$\mathcal G_h$, then
+\begin{equation}\label{eq:trace}
+       \norm{\chi_R\gamma z}_{L^2}
+         \le C_\delta(\norm z+h^{-1}\norm F).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A fixed shift of $Q_h$ is uniformly equivalent to the squared
+$H_h^1$ norm, since $\A$ is bounded and
+$\norm{\gamma z}\le Ch^{-1/2}\norm z_{H_h^1}$. In particular
+$\norm z_{H_h^1}\le C(\norm z+\norm F)$. Multiply $z$ by $\chi_R$
+and a radial cutoff equal to one near the wall and supported in a
+thin fixed collar, and call the result $Z$. Then
+\[
+ F_Z=(K_h-1)Z,\qquad \norm{F_Z}\le C_\delta(\norm F+h\norm z)
+\]
+by the commutator estimate and boundedness of $V$. The weak boundary
+condition on the whole outer circle is
+$\partial_r Z=-\beta\gamma Z$, extending $\beta$ by zero.
+Indeed the cutoff times any collar test function belongs to $\V$,
+and the cutoff has zero normal derivative there. The normal magnetic
+component vanishes. In particular for any $H^1$ test $W$ supported in
+the collar, without a face constraint,
+\[
+ \ip{L_h Z}{L_h W}-\ip Z W
+  =\ip{F_Z}W-h^2\ip{\beta\gamma Z}{\gamma W}_{\partial M}.
+\]
+
+For $|hm+\Phi(1)|<1-\delta$ the collar can be chosen so that
+$b_m\ge c_\delta>0$ with uniformly bounded first derivatives.
+Apply the preceding energy estimate to each coefficient of $Z$,
+average the starting radius over the collar and sum the squared
+bounds. This gives a trace norm for these modes bounded by
+$C_\delta(\norm Z_{H_h^1}+h^{-1}\norm{F_Z})$. Each radial equation
+is valid up to the wall by one-dimensional $H^2$ regularity for
+the individual mode.
+
+For $|hm+\Phi(1)|>1+\delta$ let $Z_+$ denote the projection of $Z$
+onto all these modes. On a sufficiently thin common collar
+$(hm+\Phi(r))^2/r^2-1\ge c_\delta(1+|hm|^2)$ for them.
+Test the weak equation by $Z_+$. Orthogonality in the kinetic form
+and the full trace bound yield
+\[
+ c_\delta\norm{Z_+}_{H_h^1}^2
+ \le \norm{F_Z}\norm{Z_+}
+       +h^2\norm\beta_\infty\norm{\gamma Z}\norm{\gamma Z_+}
+ \le C_\delta(\norm F+h\norm z)\norm{Z_+}_{H_h^1}.
+\]
+Here the test is on the whole collar after localization, so no
+angular projection of a mixed-domain test is required. Its trace
+costs another factor $Ch^{-1/2}$, within \eqref{eq:trace}.
+The remaining trace coefficients vanish by hypothesis.
+\end{proof}
+
+Choose $\delta$ so small that $\#\mathcal G_h\le4\delta/h+2<c_0/(2h)$
+for small $h$. Suppose the spectral projection onto
+$[1-Lh^2,1+Lh^2]$ has rank less than $c_0/(2h)$. On its kernel
+$P_h-1$ has inverse of norm at most $(Lh^2)^{-1}$. By dimension
+there is a nonzero $U\in\mathcal U_h$ in that kernel for which
+$z=(P_h-1)^{-1}U$ satisfies the additional $\#\mathcal G_h$ linear
+conditions of Lemma~\ref{lem:trace}. We integrate by parts on the smooth function $U$. Its boundary
+values need satisfy only the form constraint. By \eqref{eq:correct},
+\[
+ \begin{aligned}
+ \norm U^2
+ &=|Q_h(U,z)-\ip U z|\\
+ &\le Ch^2\norm U(\norm z+\norm{\chi_R\gamma z})
+              + h\norm l_{L^2(\Rob)}\norm{\gamma z}\\
+ &\le C_\delta h^2\norm U(\norm z+h^{-1}\norm U)
+ \le C_\delta(L^{-1}+h)\norm U^2 .
+ \end{aligned}
+\]
+In the last line the full trace bound absorbs the rapidly decreasing
+term. First take $L$ large and then $h$ small to obtain a
+contradiction. This proves the cluster bound without imposing any
+regularity on $\beta$ beyond boundedness.
+
+\subsection{From a cluster to a count at one energy}\label{sec:comparison}
+A shrinking window can contain many levels without determining their
+position relative to its midpoint. To force a change in the count at
+one, compare the forms for two nearby parameters. Here
+$\norm{\A}_\infty\le\norm B_\infty/2<1/8$.
+For $0<t<1$ and $\norm u=1$ in the common form domain,
+\[
+ Q_{th}(u)=t^2 Q_h(u)+2t(1-t)\operatorname{Re}\ip{L_hu}{\A u}
+                       +(1-t)^2\norm{\A u}^2 .
+\]
+The scalar and boundary terms scale exactly by $t^2$. Put $\epsilon_h=Lh^2$
+and $t=1-3\epsilon_h$. If $Q_h(u)\le1+\epsilon_h$, the bound
+$h^2\norm{\gamma u}^2\le Ch(1+\norm{L_hu}^2)$ gives
+$\norm{L_hu}\le2$ for small $h$. Therefore
+\[
+ Q_{th}(u)\le t^2(1+\epsilon_h)+\tfrac12t(1-t)+(1-t)^2/64
+            =1-\tfrac72\epsilon_h+O((\epsilon_h)^2)<1 .
+\]
+Starting at $h/t$ with form bound one and scaling down to $h$ gives
+instead $1-\tfrac92\epsilon_h+O((\epsilon_h)^2)<1-\epsilon_h$. With superscripts
+specifying the endpoint conventions, min--max yields
+\[
+ N_{P_{th}}^{<}(1)\ge N_{P_h}^{\le}(1+\epsilon_h),\qquad
+ N_{P_{h/t}}^{\le}(1)\le N_{P_h}^{<}(1-\epsilon_h).
+\]
+Thus along \eqref{eq:sequence} the two counts at one differ by at
+least $c/h$ for either convention. An expression
+$a h^{-2}+b'h^{-1}+o(h^{-1})$ would give a difference of order
+$O(1)+o(h^{-1})$, a contradiction. This proves the annulus assertion
+of \thmref{thm:radial}(ii). After division by $h^2$ the vector potential
+has size $h^{-1}$, which explains the compatibility with the
+fixed-operator law on the same disk.
+
+\subsection{Positive measure without a periodic open set}\label{sec:thin}
+
+We first isolate the part of the quasimode argument that survives
+when the momenta have gaps. We then realize those data while removing
+all intervals of periodic collisions.
+
+\begin{proposition}\label{prop:thin}
+Let $B$ be smooth, positive and radial with $\norm B_\infty<1/4$. Suppose
+there are a compact set $E\subset(0,1-\Phi(1))$ of positive length,
+an integer $q\ge2$ and a constant $K_0$ such that
+\begin{equation}\label{eq:jet}
+             I_0(\eta)=K_0-\pi\eta/q,\qquad
+             I_0'(\eta)=-\pi/q\qquad(\eta\in E).
+\end{equation}
+Then the cluster bound and failure of a constant second coefficient
+in \thmref{thm:radial}(ii) hold.
+\end{proposition}
+\begin{proof}
+Choose compact intervals $I',I$ in the positive branch with
+$E\subset (I')^\circ$ and $I'\subset I^\circ$. On $I$ the turn is simple and $I_0$
+is smooth, by the change $r=a_0(\eta)+y^2$. In particular $K_0>0$ and
+\[
+ |I_0(\eta)-(K_0-\pi\eta/q)|\le C\dist(\eta,E)^2 \quad(\eta\in I).
+\]
+Use the same sequence \eqref{eq:sequence}, rotation and cyclic
+extension. In the compression argument use only the seed frequencies
+$k$ with $\dist(hk,E)\le h$. They lie in $I'$ for small $h$, and
+there are at least $|E|/h$ of them, since their cells of width $h$
+cover $E$. The trace of the compression is still its dimension times
+$\mu_\chi$. Thus the dimension and the tail estimate persist even if
+no sampled momentum belongs to $E$.
+
+Keep the affine phase $\alpha_m$ in the coefficients of $u$. In the
+Airy traces the actual phase is $\widetilde\alpha_m=I_0(hm)/h+\pi/4$.
+For every retained seed $k$ and $hm\in I$,
+\[
+ |\widetilde\alpha_m-\alpha_m|
+     \le Ch(1+|m-k|)^2,\qquad
+ |f_m|\le q\sum_k|\chi_{m-k}|\,|w_k| .
+\]
+Here $\chi_n$ denotes a Fourier coefficient of the angular cutoff.
+The difference in either sine or cosine is bounded by the phase
+difference. Since $((1+|n|)^2|\chi_n|)_n\in\ell^1$, convolution
+bounds both extra trace errors in $\ell^2$ by $Ch\norm w$.
+The same bound holds in $H_h^2$ because $hm\in I$. The errors outside
+$I$ still have rapid decay. The collar correction, rank argument and
+comparison of parameters therefore apply without change.
+\end{proof}
+
+\paragraph{Prescribing the angle and its primitive.}
+Start with a field $B_*$ from \secref{sec:periods} within the given
+strict norm bound. Inside each chosen constant interval in
+$x=1-p$ retain a compact nowhere dense set of positive length.
+For instance remove open intervals about a countable dense subset
+of a compact subinterval, with total length smaller than half its
+length. Include such a set in one interval of rotation $2\pi/q$,
+using the reserved half-turn interval for an infinite list.
+The closure $F$ of the union is compact and nowhere dense in
+$(0,1-\Phi_*(1))$. For an infinite list the tail intervals
+accumulate at just one interior point, which we adjoin.
+
+Write $D_B(x)=\Delta_B(1-x)$. In the space of smooth radial fields
+near $B_*$ impose the closed constraints
+\begin{equation}\label{eq:pin}
+   D_B(x)=D_{B_*}(x),\qquad
+   \int_0^x(D_B-D_{B_*})(y)\dd y=0
+                                    \qquad(x\in F).
+\end{equation}
+Use an open neighborhood where positivity, the strict norm bounds and
+$\max F<1-\Phi_B(1)$ hold. These conditions are open in the smooth
+topology since $\omega(t)\ge t\omega(1)$. The angle depends continuously
+on the field by transversality and the endpoint formula in
+\secref{sec:periods}. Hence the constraint space is nonempty and
+Baire, being relatively closed in an open subset of a Fr\'echet space.
+
+The first constraint preserves the desired least periods. On the
+retained set from the interval of rotation $2\pi/q$, use
+$\eta=1-\Phi_B(1)-x$ to define $E$. On the whole positive branch,
+\[
+       \frac{d}{dx}I_{0,B}(1-\Phi_B(1)-x)=D_B(x)/2
+\]
+by the first equality in \eqref{eq:action} and its angular interpretation.
+Between any two retained points of this interval the integral of
+$D_B/2$ is therefore $\pi/q$ times their separation, by the second
+constraint. This gives a common intercept in \eqref{eq:jet}, even
+though $\Phi_B(1)$ may change.
+
+\paragraph{Removing constant intervals on both branches.}
+Fix a nondegenerate closed momentum interval $J\subset(-1,1)$ with
+rational endpoints. We show that the fields on which $\Delta_B$ is
+constant on $J$ form a closed nowhere dense subset of the constraint
+space. Closedness follows by continuity. For such a field write
+\[
+     p_\pm(r)=\pm r+\int_r^1 yB(y)\dd y,\qquad
+     x_+(r)=1-p_+(r),\qquad x_-(r)=1+p_-(r).
+\]
+These are the two wall momenta for a turn of radius $r$ and the
+inversion coordinates for $B$ and $-B$, respectively. The branches
+meet at $p=\Phi_B(1)$ and each $x_\pm$ decreases strictly. Choose a
+sign and $0<a<b<1$ with $p_\pm([a,b])\subset J^\circ$ for that sign
+and $x_+([a,b])\cap F=\varnothing$. This is possible by first taking
+an interval on one branch and then using that $F$ is nowhere dense.
+
+Change the positive-branch half-angle data by a nonzero small multiple
+of the derivative of a smooth bump supported in
+$(x_+(b),x_+(a))$. Apply Lemma~\ref{lem:inverse} with $L$ strictly
+between $\max(\max F,x_+(a))$ and $1-\Phi_B(1)$, tapering inward
+beyond all these turns. Both constraints \eqref{eq:pin} are preserved
+since the bump derivative has integral zero. The new field agrees
+with $B$ for $r\ge b$ and tends to $B$ in the smooth topology as the
+multiple tends to zero. For this last assertion, \eqref{eq:volterra}
+first gives uniform convergence. Differentiating it successively gives
+convergence in every $C^k$, since the integral term and the radius
+gain one derivative. Inversion on the shorter interval and the fixed
+taper preserve this convergence.
+
+For the positive sign this change breaks constancy on $J$ directly.
+For the negative sign suppose the new angle were still constant
+there. Its value at $p_-(b)$ is unchanged, so the two angles agree
+on $[p_-(b),p_-(a)]$. They agree also from $-1$ to $p_-(b)$ by the
+unchanged outer shell. Reflecting the disk reverses the field and
+gives $\Delta_{-B}(-p)=2\pi-\Delta_B(p)$. Thus the two reflected
+profiles have identical data on $[0,x_-(a)]$, still inside both
+branches for sufficiently small changes. Uniqueness in
+\eqref{eq:volterra} for the signed background recovers identical
+profiles down to radius $a$. This contradicts the change of the
+positive-branch data at turns strictly above $a$.
+
+By Baire's theorem we may avoid constancy on all such $J$ at once.
+Every rational rotation level is then relatively closed with empty
+interior. Their union is dense by continuity and nonconstancy on
+each interval, but has empty interior by Baire's theorem. The same
+holds in the suspension by flow boxes. Each prescribed period still
+occurs on a set of positive measure. Proposition~\ref{prop:thin} supplies the spectral
+conclusion. This completes \thmref{thm:radial}(ii).
+
+\section{The action distribution and the count at one energy}\label{sec:constant}
+
+\subsection{Length, action and the collision section}\label{sec:maggeometry}
+For the ambient potential $\A_B$ write
+\[
+ p(X,\xi)=|\xi+\A_B|^2,\quad S=\{p=1\},\quad
+ \dd\mu=\delta(p-1)\dd X\,\dd\xi=\tfrac12\dd X\,\dd\vartheta ,
+\]
+where $\vartheta$ is the angle of the unit kinetic velocity
+$v=\xi+\A_B$ in Euclidean coordinates. The Hamiltonian flow $\Psi_t$
+has $\dot X=2v$, $\dot v=2BJv$, so a path of length $\ell$ takes
+time $\ell/2$. Complete collision-free trajectories are precisely
+interior Larmor circles of radius $1/B$, up to the null set of tangencies.
+One such circle has positive clearance and supplies an open set of
+free periodic states. On a convex table its slightly thickened convex
+hull contains a disk of radius larger than $1/B$. Conversely
+$r_{\rm in}>1/B$ suffices to fit an interior circle. Equality allows
+wall contact but no such interior circle on a convex table.
+
+For colliding rays we use the following consequences of
+\cite[Theorems D, F and G]{Magnetic}. The osculating word records
+the oriented tangent line or osculating circle at each hit with its
+intersection branch. Reduction refers to the cancellations and
+permitted interchanges in that work.
+\begin{enumerate}
+\item For each collision number $q$, almost every regular $q$-return
+has reducible osculating word. This is the almost-everywhere assertion
+of Theorem G, which also tests positivity by density of the impact
+points in their respective sets of equal osculating support.
+\item At a reducible return Theorem F gives length $2\pi m/B$ and
+magnetic action $\pi m/B$, with $2\le m\le q-2$ an integer.
+\item By Theorem D the periodic collision states are null on convex
+tables and on tables with analytic wall. In general only even
+$q\ge4$ need to be tested for positive measure.
+\end{enumerate}
+Suspension and a countable union over $q$ give simultaneous statements
+for all returns of almost every periodic state. At a free circle
+the same length and action formulas hold with $m=1$ for the least
+return. In our gauge, $\xi=v^\flat-\A_B$, so
+\begin{equation}\label{eq:lattice}
+ \begin{aligned}
+ T&=\ell/2\in T_0\Z,\qquad T_0=\pi/B,\\
+ S_{\rm red}&=\oint \xi\cdot\dd X
+         =\ell-B\,\operatorname{Area}_{\rm signed}=T .
+ \end{aligned}
+\end{equation}
+Signed area counts multiplicity, by the line integral of the ambient
+potential. An exact gauge has zero circulation. An extra closed
+one-form with nonzero periods could change \eqref{eq:lattice}.
+The equality of time and reduced action is what synchronizes the
+spectral phases at a single energy. The full periodic set $\Per_B$ in
+$S$ is null precisely under condition (iii) of \thmref{thm:constant}.
+
+\subsection{The energy window for a variable field}\label{sec:shear}
+We now allow any smooth $\A$, and use $p=|\xi+\A|^2$, $S=\{p=1\}$
+and $\dd\lambda=(2\pi)^{-2}\dd\mu$ as in \thmref{thm:decay}.
+There is a uniform lower bound $T_*>0$ for all nonzero periods
+in absolute value. Indeed, along an arc of length $l$ the velocity
+changes by $O(l)$. For a short arc between impacts the arriving
+normal component is also $O(l)$ by Taylor's formula for the signed
+distance to the wall, which vanishes at both ends. Thus for a short
+closed path of length $L$ the total variation, including reflections,
+is $O(L)$. This precludes closure, also for a free orbit.
+
+Near a regular return solve for the time at which the final flow
+coordinate equals the initial one, using its nonzero time derivative.
+The remaining return equations cut out a relatively closed set there.
+Countably many such charts cover all returns. They give measurable
+least periods and actions, by taking the first positive return
+among the local graphs. On $\Per$ let $\zeta$ be the scalar geometric
+phase times the reflection signs at this return, specified below.
+It takes values in the eighth roots of unity.
+
+\begin{proposition}\label{prop:energy}
+For smooth data and $\widehat f\in C_c^\infty(\R)$,
+\begin{equation}\label{eq:energy}
+ h\sum_j f\!\left(\frac{1-\lambda_j(P_h)}h\right)
+  =a\widehat f(0)+\int_{\Per}\sum_{m\ne0}
+          \widehat f(mT)\,\zeta^m e^{ims/h}\dd\lambda+o_f(1).
+\end{equation}
+A smooth spatial weight $\psi$ can be inserted on both sides,
+replacing $a$ by $\int_S\psi\dd\lambda$ and weighting the integral
+linearly, including negative repetitions.
+\end{proposition}
+
+\begin{proof}
+A smooth energy cutoff near one suffices by Schwartz decay and the
+polynomial count bound. For an interior microlocal square, integration
+at time zero uses the phase $t(1-p)$ to first order and $dp\ne0$.
+The normalized leading term for a mass-one short-time kernel is the
+integral of the squared symbol on $S$ against $(2\pi)^{-2}\dd\mu$.
+Choose the localization time uniformly in a small energy interval
+about one on the given interior support. At each fixed offset in
+the window the corresponding surface integral tends to the one on
+$S$. Positivity and the unweighted band bound control the summable
+tails as in Proposition~\ref{prop:window}. At the wall use
+Lemma~\ref{lem:tube} and the ordinary collar estimate. We can thus
+restrict first to regular interior tubes, losing arbitrarily small
+normalized mass in the limit.
+
+On such tubes the propagator for $ih\partial_t-P_h$ has phase
+$\int(\xi\cdot\dd X-p\dd t)$ along a ray. The Weyl subprincipal
+symbol is zero. The incoming and outgoing normal kinetic momenta
+have equal absolute value, and a local exact gauge removes the
+normal potential in each impact chart. This gives the same reflection
+signs as before. For precision, insert a compact interior symbol and
+a smooth energy cutoff in the initial data. Interior functional
+calculus replaces the latter there by an interior operator to
+arbitrary order. Each of the finitely many impact charts has positive
+distance from $\Sigma$. Solve the transport equations successively,
+dividing by the value coefficient or by the nonvanishing outgoing
+normal momentum. Lift residual traces on these pure charts. Taking
+enough transport terms makes the remaining error arbitrarily small
+even after the factor $h^{-1}$ in Duhamel's formula and the
+$O(h^{-2})$ trace norm of the other cutoff as in
+Proposition~\ref{prop:window}. This uses unitarity for the Schr\"odinger
+evolution. Finite propagation enters only in the local wave estimates.
+
+We give the local calculation because varying the return time can
+change the linearized map even on the tangent space of $S$.
+Use the same canonical flow coordinates $(y,\eta)$ at both ends,
+with $p=1+\eta_1$, $H_p=\partial_{y_1}$. In one of the preceding
+charts denote the return-time function by $\tau(z)$. At a density
+point of the return set in the chart, differentiating
+$\Psi_{\tau(z)}(z)=z$ on that set gives
+\[
+   (L-I)w=-H_p\,d\tau(w),\quad w\in\ker dp,\qquad
+   L=d_z\Psi_t\big|_{t=\tau(z)}
+\]
+with time held fixed in $L$. This uses the density argument of
+Proposition~\ref{prop:window} on the energy surface. Also $LH_p=H_p$.
+Consequently in position and momentum blocks
+\[
+ L=\begin{pmatrix}A&C\\0&A^{-\mathsf T}\end{pmatrix},
+ \qquad A=\begin{pmatrix}1&b_0\\0&1\end{pmatrix}.
+\]
+Indeed the position columns follow from the displayed identity,
+and symplecticity gives the lower right block. If the time is fixed
+on the set, this reduces to $L=I+cH_p\otimes dp$.
+
+Quantize the change of coordinates by a local Fourier integral
+operator on half-densities, normalized by the inverse square root of
+its adjoint product. The endpoint primitives cancel at a return.
+The position block gives generating coordinates even if the original
+position projection has a caustic. For the phase $\phi(t,y,\eta)$
+with final position and initial momentum one has $\phi_{yy}=0$
+and $\phi_{y\eta}=A^{-\mathsf T}$ at the return. The trace phase is
+$t+\phi-y\cdot\eta$ and $\phi_t=-1-\phi_{y_1}$. Its Hessian in
+$(t,\eta_1)$ is therefore
+\[
+           \begin{pmatrix}0&-1\\-1&\phi_{\eta_1\eta_1}\end{pmatrix},
+           \qquad \det=-1,\qquad \text{signature }0 .
+\]
+Stationary phase contributes $2\pi h$, leaving $\dd y\,\dd\eta_2$.
+At a critical point of the reduced phase the positions and momenta
+agree and the time equation gives $\eta_1=0$. Hence the remaining
+variables are exactly the initial coordinates on $S$, with measure
+$\dd\mu$. The critical value is
+\[
+          t+\int(\xi\cdot\dd X-p\dd t)=\oint\xi\cdot\dd X=ms
+          \qquad(t=mT).
+\]
+It need not be constant on the critical set.
+
+For a compact time interval the density property holds for all
+returns of almost every initial state by the countable charts.
+Restrict to a compact subset of these regular initial states losing
+arbitrarily little measure, as in Proposition~\ref{prop:window}.
+The return pairs there are compact and have finite chart covers
+after separating time zero. Off their neighborhoods the trace is
+nonstationary. Within each chart exhaust the open noncritical part
+after the two-variable reduction by compact cutoffs. Integration by
+parts there and boundedness of the reduced amplitude on the leftover
+set justify integrating directly on the measurable critical set.
+The number of returns per state is uniformly bounded by the time
+support and $T_*$. This also controls the discarded part of the
+claimed integral.
+
+The normalization is $h(2\pi h)^{-2}(2\pi)^{-1}(2\pi h)=(2\pi)^{-2}$.
+The mixed determinant is one, and the unitary changes of coordinates
+cancel in the scalar symbol. Real changes of phase give eighth roots
+of unity and the reflection signs are real. In composition the
+intermediate position and momentum have a Hessian with one diagonal
+block zero and off-diagonal blocks $-I$, of signature zero. Indeed
+the incoming generating function has zero position Hessian, and
+the linear maps retain the displayed block form under powers.
+Thus the geometric scalar, measured in this common chart, multiplies
+on repetition. To see independence of the adapted chart, join the
+linearization to the identity by taking
+$A_u=I+u(A-I)$, $C_u=uA_uA^{-1}C$, $0\le u\le1$, in the block
+formula. This path is symplectic since $A^{-1}C$ is symmetric.
+It fixes $H_p$ and induces the identity on
+$\ker dp/\R H_p$, so the position determinant remains one in
+every adapted chart. The discrete phase change under conjugation
+is continuous along this path and trivial at the identity.
+The multiplier is measurable on the countable charts and negative
+times give its conjugate. This proves \eqref{eq:energy}.
+\end{proof}
+
+For a constant field with the ambient potential this recovers the
+fixed-time coefficients. In particular at $t=8n!T_0$ the integral
+of the multiplier over the fixed set tends to $\lambda(\Per_B)$.
+For a least period $kT_0$ the multiplier is one once $n\ge k$, so
+this follows by dominated convergence.
+
+\subsection{Phase limits of the sharp count}\label{sec:phaselimits}
+Changing $h$ changes the operator. We first keep the full
+distribution of return phases. Choose $k_*$ as in
+\secref{sec:sharp}, with Fourier support in $(-T_*,T_*)$. Then
+\begin{equation}\label{eq:energyshort}
+       \sum_j K_*\!\left(\frac{1-\lambda_j(P_h)}h\right)
+                  =a h^{-2}+b h^{-1}+o(h^{-1}).
+\end{equation}
+Indeed use the energy form of the local short-time formula of
+\secref{sec:local} on pure patches. The kinetic fiber translations
+leave both local integrals unchanged. One can localize first with
+the cosine for $\sqrt{P_h+C h^2}/h$ and convert the primitive from
+frequency to energy. Near one the energy variable is twice the
+frequency displacement to first order, so the local kernel is
+dilated accordingly. The $O(h^2)$ shift moves the window coordinate
+by $O(h)$, costing $O(1)$ in the smoothed count by the band bound.
+Use weighted \eqref{eq:energy} on differences of primitives to
+pass to the common kernel and Lemma~\ref{lem:tube} on the interface.
+Taking limits in the order of \secref{sec:tube} proves
+\eqref{eq:energyshort}.
+
+Consider the positive measures
+\[
+          \nu_h=h\sum_j\delta_{(1-\lambda_j(P_h))/h}.
+\]
+They have uniform polynomial bounds on unit intervals. Near energy
+one this follows from the band estimate. Elsewhere the window
+coordinate satisfies $|u|\gtrsim h^{-1}$, and the coarse bound
+$N_{P_h}(E)\le C h^{-2}(1+E_+)$ gives normalized unit mass
+$O(h^{-1}+|u|)=O(1+|u|)$. The coarse bound follows by form
+comparison with the scaled Neumann Laplacian and a constant shift.
+
+\paragraph{Subsequential limits.}
+Let $\Lambda_R$ be the image of $\lambda|_{\Per}$ under
+\[
+       z\longmapsto (T,s,\zeta,w),\qquad w=\zeta e^{iRs}.
+\]
+The first three coordinates have fixed finite distribution and the
+last lies on the unit circle, so these measures are tight. Suppose
+$R=1/h\to\infty$ along a sequence with $\Lambda_R\to\Lambda$ weakly.
+Write $w=e^{i\varphi}$, $d=2\pi/T$ and $a_\infty=a-\lambda(\Per)$.
+For smooth data we have vaguely
+\begin{equation}\label{eq:combs}
+  \nu_h\longrightarrow a_\infty\,\dd u+
+    \int d\sum_{n\in\Z}\delta_{d(n+\varphi/(2\pi))}\dd\Lambda .
+\end{equation}
+Indeed assign each periodic state its share of the
+time-zero term in \eqref{eq:energy}. For compact Fourier support
+the sum over repetitions has uniformly bounded length. Pass to the
+limit and use
+$d\sum_n f(dn+y)=\sum_m e^{2\pi imy/d}\widehat f(2\pi m/d)$.
+Each comb has mass at most $1+2\pi/T_*$ on any unit interval.
+The polynomial bounds and density of tests with compact Fourier
+support in Schwartz space give \eqref{eq:combs}. For bounded
+$\beta,V$ we use this limit for the two smooth constant extremes.
+
+Put $G(u)=\ind_{\{u\ge0\}}-K_*(u)$ and
+$H(e^{i\varphi})=1/2-\{\varphi/(2\pi)\}$ for $e^{i\varphi}\ne1$,
+where braces denote fractional part. If $\Lambda\{w=1\}=0$ the
+limit in \eqref{eq:combs} has no atom at the only discontinuity
+of $G$. Vague convergence and uniform tail control yield
+\begin{equation}\label{eq:step}
+ h\big[N_{P_h}(1)-a h^{-2}-b h^{-1}\big]
+                \longrightarrow \int \frac{2\pi}{T}H(w)\dd\Lambda .
+\end{equation}
+Indeed $\int G=0$ by oddness off zero. The function
+$d\sum_n G(dn+y)$ has mean zero, jump $d$ at zero modulo $d$,
+and derivative $-1$ between jumps since $d\sum_n k_*(dn+y)=1$.
+This proves \eqref{eq:step} using \eqref{eq:energyshort}. Both
+endpoint conventions give the same result. The two constant extremes
+give the same limit, so min--max proves \eqref{eq:step} for the
+stated rough data as well. The vague limit also extends to them.
+Use $\ind_{\{u\ge c\}}-K_*(u)$ at any continuity point $c$ of
+the limiting measure. Squeeze the corresponding counts at $1-hc$
+between the two smooth extremes after subtracting the same
+polynomial. Subtract the limits at two such endpoints to obtain
+convergence on intervals. No limit at an atom is assumed.
+
+\subsection{Recovering the primitive actions}\label{sec:decay}
+We prove \thmref{thm:decay}. We will use the following elementary
+fact. If a finite complex measure has Fourier transform tending to
+zero in one direction, so does any finite measure absolutely
+continuous with respect to its variation. Indeed trigonometric
+sums with real frequencies are dense in $L^1$ of the variation,
+by duality and uniqueness of Fourier transforms. Approximate the
+density relative to the complex measure by such sums, which only
+translate the frequency. Applying this to the variation itself and
+using symmetry gives decay in both directions. In particular a
+Rajchman measure has no atoms.
+
+\paragraph{Sufficiency.}
+If the action distribution is Rajchman, the same is true of the
+image of $g\,\lambda|_{\Per}$ under $s$ for any bounded measurable
+$g$, by absolute continuity. Testing
+$\Lambda_R$ against a bounded continuous function of $(T,s,\zeta)$
+times $w^m$, $m\ne0$, thus gives a limit of zero. Hence every
+limit is the product of the fixed marginal with uniform angular
+measure. Equation~\eqref{eq:step} gives the signed law. This also
+proves \thmref{thm:radial}(i) in the null case without any
+constant-field input.
+
+\paragraph{What the count determines.}
+Suppose a constant second coefficient $b'$ exists, and take any
+subsequential limit $\Lambda$. Replacing $R$ by $R+x$ rotates
+$w$ by $e^{ixs}$. As $s\ne0$ almost everywhere, Fubini's theorem
+shows that for almost every real $x$ this rotated measure has no
+mass at phase one. Thus
+\[
+        \int \frac{2\pi}{T}H(we^{ixs})\dd\Lambda=b'-b
+                           \quad\text{for almost every }x.
+\]
+Differentiate as distributions in $x$. The Fourier coefficients
+of $H(e^{iu})$ are $1/(2\pi i m)$ for $m\ne0$ and zero at zero.
+Testing the derivative at positive frequencies gives
+\begin{equation}\label{eq:sumcancel}
+   \int \frac{s}{T}\sum_{m\ne0} w^m f(ms)\dd\Lambda=0
+                    \qquad(f\in C_c^\infty(0,\infty)).
+\end{equation}
+In detail, pair with a Schwartz function whose Fourier transform
+at $-r$ is $f(r)$. One may first take Fej\'er means, uniformly
+bounded and converging almost everywhere in $x$ for each $s\ne0$.
+If the support is below $K$, the absolute sum after differentiation
+is bounded by $K\norm f_\infty/T$, even for small $|s|$.
+
+Define on the positive half-line a locally finite complex measure
+\[
+ \int f\dd \mathfrak m=\int_{\Per}\frac{s}{T}
+                   \sum_{m\ne0}\zeta^m f(ms)\dd\lambda ,
+\]
+extending tests by zero. We claim that $f\mathfrak m$ is Rajchman for each
+such $f$. Its transform with positive exponential at $R$ is the
+left side of \eqref{eq:sumcancel} with $\Lambda_R$ in place of
+$\Lambda$. Cut away $|s|<\epsilon$ first with a continuous cutoff.
+The remaining sum is finite and continuous, and the omitted integral
+tends to zero uniformly by the preceding bound and the fixed marginal.
+Every subsequential limit is therefore zero, proving the claim.
+
+\paragraph{Separating the repetitions.}
+A cancellation in $\mathfrak m$ could involve both signs of the reflection
+factor and different primitive actions. Form a finite positive
+Rajchman measure $\rho$ by summing the images of
+$|\mathfrak m|\big|_{[1/n,n]}$ under all positive rational dilations, $n\ge1$,
+with strictly positive coefficients making the masses summable.
+Each restriction is Rajchman by the preceding claim and the
+absolute continuity fact, and dilation and summable addition
+preserve decay.
+
+We show that the distribution of $|s|$ is absolutely continuous
+with respect to $\rho$. Otherwise a $\rho$-null Borel set carries
+positive mass for $|s|$. Saturate it by all positive rational
+dilations to get $E$. By construction $|\mathfrak m|(E)=0$. Intersect $E$
+with one of the invariant sign sets from the theorem, retaining
+positive mass. In the positive-action case use the whole half-line.
+On $|s|\in E$ the sign $\sigma$ of $s$ is now fixed almost everywhere.
+Since $m s\in E$ exactly when $|s|\in E$ and $m$ has sign $\sigma$,
+for every $\epsilon>0$ we get
+\[
+  0=\sigma\int_E e^{-\epsilon r}\dd \mathfrak m(r)
+    =\int_{\{|s|\in E\}}\frac{|s|}{T}
+       \frac{\zeta^\sigma e^{-\epsilon|s|}}
+            {1-\zeta^\sigma e^{-\epsilon|s|}}\dd\lambda .
+\]
+The absolute geometric series after weighting is at most
+$1/(\epsilon T)$. Take real parts. On $\zeta=1$ the integrand is
+positive and tends to infinity as $\epsilon\downarrow0$. On the
+other seven roots it is uniformly bounded since
+$|s|/T\le 2(1+\norm{\A}_\infty)$, and tends to $-|s|/(2T)$.
+The first set must have measure zero, and then the second must
+also have measure zero. This is a contradiction. Consequently
+the magnitude distribution is Rajchman, as is the signed action
+distribution by restriction to each sign and reflection. This
+finishes the proof of \thmref{thm:decay}.
+
+\subsection{Constant fields and extra circulations}\label{sec:extra}
+In the ambient gauge, \eqref{eq:lattice} gives $s=T\in T_0\Z_{>0}$
+almost everywhere on $\Per_B$. This distribution is Rajchman
+exactly when it vanishes. Together with \secref{sec:maggeometry}
+this proves \thmref{thm:constant}.
+
+For a smooth closed real one-form $\alpha$ on $\overline M$ in $\A=\A_B+\alpha$,
+translation $\xi\mapsto\xi-\alpha$ is symplectic and identifies
+the kinetic flows. Group the periodic states up to null sets by
+least period $T_j$, integral homology class $H_j$ of the projected
+loop and multiplier $e^{i\theta_j}$. These classes are countable
+by the time lattice, finite generation of homology and the eighth
+root property. Homology is locally constant along a transverse
+itinerary of closed paths. The weights $a_j$ are their positive
+$\lambda$-masses. Only the actions change, to
+$S_j=T_j-\int_{H_j}\alpha$, since the local gauge factors cancel
+apart from the circulation. Along any sequence with
+$S_j/h+\theta_j\to\varphi_j$ modulo $2\pi$ for all $j$ and no
+$\varphi_j=0$ modulo $2\pi$, the limit in \eqref{eq:step} is
+\[
+       \sum_j a_j\frac{2\pi}{T_j}
+              \left(\frac12-\left\{\frac{\varphi_j}{2\pi}\right\}\right).
+\]
+This series is uniformly absolutely convergent. For the ambient
+potential and $1/h\bmod 2B\to x$, all phases are
+$T_j x+\theta_j$ in the limit. Coincident jumps all have the same
+sign, so even one periodic class forces a nonconstant correction.
+
+\begin{corollary}[Circulations around holes]\label{cor:flux}
+For $\A_B+\alpha$ the equivalence in \thmref{thm:constant} still
+holds if no $S_j$ is zero and no quotient $S_j/S_k$ is a negative
+rational. This excludes at most countably many proper affine
+hyperplanes of $H^1(M;\R)$. In particular the equivalence holds when
+all $S_j$ have the same strict sign.
+\end{corollary}
+\begin{proof}
+Saturating the two sets of magnitudes by positive rational
+multiples gives disjoint countable sets. Apply \thmref{thm:decay}
+to the atomic distribution. Each excluded equation is $S_j=0$
+or $S_j+rS_k=0$ for $r\in\mathbb Q_{>0}$, with strictly positive
+constant term. It cuts out a proper hyperplane or has no solutions.
+\end{proof}
+
+\subsection{The free-circle correction}\label{sec:free}
+Suppose the periodic collision set is null and let $C$ be the open
+set of centers of complete interior circles of radius $1/B$.
+At fixed velocity, translation from position to center has Jacobian
+one. The free contribution to the mean density is therefore
+$a_F=|C|/(4\pi)$. Its multiplier over one period is $-1$. In fact in
+Landau gauge a partial Fourier transform on the plane reduces the
+operator to harmonic oscillators with eigenvalues $(2j+1)Bh$.
+Thus the full-plane propagator at $\pi/B$ is $-I$, and its geometric
+symbol applies along each interior circle.
+
+For the ambient potential and $1/h\bmod 2B\to x$, the free part
+of \eqref{eq:combs} is consequently a comb of mass $2B a_F$
+at each point of $x-B+2B\Z$, with the remaining part constant.
+Away from the jumps the limit in \eqref{eq:step} equals
+\[
+        2B a_F\left(\frac12-
+           \left\{\frac{x}{2B}-\frac12\right\}\right),
+\]
+where braces denote fractional part. Its slope is $-a_F$ between
+successive jumps of size $2B a_F$, and zero mean fixes the additive
+constant. In the unit disk $|C|=\pi(1-1/B)^2$ for $B>1$, and $C$ is
+empty for $B\le1$. The correction thus vanishes continuously at the
+threshold while the collision condition holds on both sides.
+
+\paragraph{Comparison at Landau levels.}
+At the jumps themselves there are exact formulas in special cases.
+Take the unit disk with $V=0$, $1/h=(2j+1)B$ and put $F=B/(2h)$.
+Applying Baur's formulas \cite[Theorem 1.3]{BaurD,BaurN} to $P_h/h^2$
+at field $B/h$ gives
+\[
+ N_D^{\le}(1)\le jF=\frac1{4h^2}-\frac B{4h},\qquad
+ N_N^{<}(1)\ge(j+1)F=\frac1{4h^2}+\frac B{4h}.
+\]
+These already contradict the respective signed coefficients when
+$B>2$. The off-jump formula excludes every constant coefficient for
+all $B>1$. See also Liu \cite[Theorem 1.1]{Liu} for the inclusive
+bound on simply connected domains and Shmalo \cite[\S3]{Shmalo}
+for the disk with constant Robin parameter in a specified range.
+
+\paragraph{An annulus with a compensating circulation.}
+Let $M=\{0.9<|X|<1.1\}$, $B=1$ and $\alpha=s\,d\theta$.
+The analytic walls give nullity of periodic collisions. The centers
+of the free circles are exactly $|X_{\rm center}|<0.1$, by the outer
+radius bound and the reverse triangle inequality. Each loop winds
+once counterclockwise about the hole. There is just one positive-measure class, with
+$S=\pi-2\pi s$ and multiplier $-1$. If $s\ne1/2$,
+Corollary~\ref{cor:flux} precludes a constant second term.
+At $s=1/2$ the phase in \eqref{eq:step} is always $\pi$. The comb
+then misses zero and its step correction vanishes. The signed law
+holds for every partition although the free periodic region has
+positive volume.
+
+\section{Two fields with atomless action distributions}\label{sec:cantor}
+
+We prove \thmref{thm:cantor}. We will keep precisely one rotation
+number on a set of positive measure. To prescribe the action there
+we must vary the primitive of the angle while keeping the angle fixed there. We must also control the opposite turning
+branch, since the action criterion sees \emph{all} periodic rays.
+
+\subsection{Two flat functions on the same set}
+On any closed interval $J$ of positive length there is a compact
+nowhere dense set $E$ of positive length, containing the endpoints,
+and two real smooth functions $F$ with these properties:
+\begin{enumerate}
+\item Each $F$ is constant on each exterior component, has all
+derivatives of positive order zero on $E$, and $F'$ takes any given value
+at most twice on each open gap of $E$ in $J$.
+\item The images of normalized length on $E$ under the two functions
+are atomless, supported on sets of Hausdorff dimension zero.
+One is Rajchman and one is not.
+\end{enumerate}
+For zero-dimensional sets supporting Rajchman measures see
+\cite[Proposition 2.1 and Theorem 2.2]{Bluhm}. Here we need control
+of the smooth interpolation on a specified source set.
+
+Starting at level $n=1$, delete a central interval of length
+$|J|4^{-n}$ from each remaining interval. The limit $E$ has
+length $|J|/2$. Its binary addresses $\epsilon_1\epsilon_2\ldots$
+have fair independent digits under normalized length. Put
+$b_n=2^{-n^2}$ and prescribe on $E$
+\[
+      F=\sum_{n\ge1}b_n U_{\epsilon_1\ldots\epsilon_n},
+                      \qquad 0\le U_v\le1.
+\]
+On a gap of level $n$ the endpoint values differ by $O(b_n)$.
+Interpolate by a rescaled fixed smooth step whose derivative is a
+positive strictly unimodal bump on $(0,1)$, flat at both ends.
+We will choose distinct values across every gap. Derivatives of
+order $k\ge1$ in the gap are $O_{J,k}(4^{nk}b_n)$. These extensions
+are smooth with all positive derivatives zero on $E$. Indeed two
+points of $E$ first differing at digit $n$ have separation at
+least $|J|4^{-n}$ and value difference $O(b_n)$, hence flat
+difference quotients of every order. For a point inside a gap
+insert the nearer intervening endpoint and use the derivative
+bounds and flatness there. The level-$n$ cylinders cover the image
+by $2^n$ intervals of length $O(b_{n+1})$, giving dimension zero.
+
+Taking $U_v$ equal to the last digit gives an injective map on $E$
+since each $b_n$ exceeds the remaining tail. At frequencies
+$2\pi/b_n$ the exponential tends uniformly to one, by divisibility
+of the earlier ratios and $\sum_{j>n} b_j=o(b_n)$. This gives the
+atomless example without decay.
+
+For the other example take independent uniform $U_v$ on $[0,1]$.
+Almost surely no gap has equal endpoint values, by conditioning on
+one differing digit variable. Denote the Fourier transform of the
+image by $Z(t)$. Condition on all variables except those of level $n$.
+For fixed $t$ we have
+\[
+      Z(t)=2^{-n}\sum_{|v|=n} c_v(t)e^{-it b_n U_v},
+           \qquad |c_v(t)|\le1 ,
+\]
+with the $c_v$ now fixed. For $n/b_n\le t\le(n+1)/b_{n+1}$ the
+conditional mean has modulus at most $2/n$. The probability of
+deviation greater than $1/n$ is at most $4\exp(-c\,2^n/n^2)$,
+by the bounded independent sum inequality applied to the two real
+components. Indeed a centered variable of absolute value at most
+two has exponential moment at parameter $u$ bounded by
+$\cosh(2u)\le e^{2u^2}$ by convexity, which gives this bound by
+multiplication and optimization. The bound survives averaging over
+the conditioning. A mesh of spacing at most $1/n$ needs only
+$\exp(O(n^2))$ points on this interval. The failure probabilities
+are summable. Since $Z$ is uniformly Lipschitz by bounded support,
+Borel--Cantelli gives decay almost surely. Fix one such choice.
+The image is atomless by the absolute continuity fact in \secref{sec:decay}.
+
+\subsection{Controlling the other branch}
+Fix $q\ge3$, put $a_*=\cos(\pi/q)>0$, $s_*=\sin(\pi/q)$ and
+$\delta=2\pi/q$. Start with a constant field $c>0$ tending to zero.
+Use $x=1-p$ and $D_c(x)=\Delta_c(1-x)$. Let $D_c(x_c)=\delta$,
+so $x_c\to1-a_*$. We prescribe
+\begin{equation}\label{eq:split}
+      D_B=D_c+(\delta-D_c)W+\kappa F',\qquad \kappa>0 .
+\end{equation}
+Here $W$ is the convex combination of cutoffs in the proof of
+Lemma~\ref{lem:cut}, centered at $x_c$, with outer radius tending to
+zero and common plateau $J=\{W=1\}$. Use an even cutoff $\chi$
+nonincreasing on the positive half-line, with
+$|y\chi'(y)|\le1/4$. Such a cutoff is obtained by making a smooth
+transition over a sufficiently long interval in $\log |y|$.
+That proof works with any fixed positive plateau radius.
+Take the two functions just constructed on $J$.
+
+Use Lemma~\ref{lem:inverse} up to $L=1-a_*/5$ and taper in
+$a_*/3<r<a_*/2$. The constants can be taken uniform for small $c$,
+as the background radii on $[0,L]$ are bounded away from zero.
+For each $c$ first take enough scales, then $\kappa$ sufficiently
+small, so $\norm{B-c}_\omega\le c/2$, $\kappa\norm{F'}_{C^2}\le c$
+and $\norm{(\Ab G)'}_\omega\le c$ for the half-change
+$G=(D_B-D_c)/2$ in the prescribed data. The inverse norm of the
+last summand can be made arbitrarily small since $F'$ is smooth and
+supported away from zero. All turns $a\ge3a_*/4$ on the positive
+branch see precisely \eqref{eq:split}.
+
+We record a bound independent of the number of scales. Each unweighted
+summand $(\delta-D_c)\chi((x-x_c)/\ell_j)$ has second derivative of
+$L^1$ norm $O_q(1)$, by the zero at $x_c$ and the support length.
+Thus $\norm{G''}_1=O_q(1)$. Writing $H=(\Ab G)'$ gives
+\[
+       \int_0^x\frac{|H'(t)|}{\sqrt{x-t}}\dd t
+       \le \Ab^2 |G''|(x)\le \pi\norm{G''}_1 .
+\]
+In \eqref{eq:volterra} the integral term and the radius have
+bounded first derivatives, and the constant background has
+uniformly smooth transformed data. Hence $|g'|\le C_q(1+|H'|)$.
+Using the uniformly bi-Lipschitz radius and the taper in
+\eqref{eq:abel} gives
+\begin{equation}\label{eq:uniform}
+       \sup_{0<a<1}\int_a^1 \frac{|B'(r)|}{\sqrt{r-a}}\dd r\le C_q .
+\end{equation}
+For turns below the inversion interval use the same bound starting
+at the inner edge of the taper, since $B'=0$ farther inward.
+Moreover $\norm{B'}_{L^\infty([0,7a_*/8])}=O_q(c)$.
+Indeed on the nonconstant part of this inner region the inverse
+coordinate lies a fixed distance beyond the support of $G$.
+There $H'=O_q(c)$ by differentiating the separated kernel against
+$G$ (choose the outer radius at most $c$). The $C^1$ difference
+estimate for the integral term and the radius in
+Lemma~\ref{lem:inverse} gives the assertion including the taper.
+
+For a common turning radius $a$ write
+$p_\pm=\pm a+\Phi(1)-\Phi(a)$ and $s_\pm=\sqrt{1-p_\pm^2}$.
+On the two branches
+$m_\pm(r)=\pm a+O(c(r^2-a^2))$ and
+$u_\pm^2=(r^2-a^2)(1+O(c))$. Consequently the two coefficients
+$m_\pm/(\mathfrak d_\pm^2 u_\pm)$ of $B'$ in the proof of
+Lemma~\ref{lem:twist} sum to $O(c/\sqrt{r-a})$ on the support
+of $B'$, which is separated from zero. Thus \eqref{eq:uniform}
+gives
+\[
+ \Delta_B'(p_+)+\Delta_B'(p_-)
+       =-\frac2{s_+}-\frac2{s_-}
+                   +O_q\big(c/s_++c/s_-\big).
+\]
+Here $s_+\asymp s_-$ since $\Phi(1)-\Phi(a)=O(c(1-a))$.
+For $a\le3a_*/4$ both derivatives separately equal
+$-2/s_\pm+O_q(c)$. Use the inner derivative bound up to $7a_*/8$,
+then integrate by parts with $B/\mathfrak d$ as in
+Lemma~\ref{lem:twist} on the separated remainder. Continuity covers
+the central flight.
+
+For $a\ge3a_*/4$ outside the modified data we have
+$\Delta_B'(p_+)=-2/s_++O(c/s_+)$ by the constant-field formula.
+Inside the modification, $s_\pm\to s_*$ uniformly and
+\[
+       -\Delta_B'(p_+)=D_B'(x)
+       =(1-W)D_c'+(\delta-D_c)W'+\kappa F''
+       \le \frac{5}{2s_*}+o(1).
+\]
+Indeed $D_c'=2/s_*+o(1)$ there and $|(x-x_c)W'|\le1/4$.
+Since $5/2<4$, the sum estimate proves $\Delta_B'(p_-)<0$
+everywhere on the negative branch for small $c$. On the positive
+branch outside $J$ the angle is strictly decreasing in $p$:
+where \eqref{eq:split} is used, $(\delta-D_c)W'\ge0$ and $W<1$.
+Thus no second set of periodic points of positive measure has
+been introduced.
+
+\subsection{Computing the distribution}
+Within $J$, $D_B=\delta+\kappa F'$. On the gaps each rational
+rotation occurs on at most countably many momentum circles, by
+strict unimodality on each gap up to sign. On $E$ the least
+collision period is $q$. There are no trapped rays. Up to null
+sets the periodic states therefore form the suspension over $E$
+with the full angular coordinate. The interface removes only a
+null set. In collision coordinates the flux is a constant multiple
+of $\dd\theta\,\dd p$, since the normal velocity factor is exactly
+the Jacobian for changing angle to tangential momentum. Suspension
+adds the flight time, bounded above and below on $J$. Thus the
+marginal on $E$ is equivalent to length there.
+
+On $E$ the primitive action is
+\[
+       s=2qI_0(\eta)+2\pi\eta,\qquad \eta=1-\Phi(1)-x .
+\]
+Indeed each radial round trip contributes $2I_0$ and the net
+angular advance is $2\pi$. The right side defines a smooth
+function on $J$ whose derivative in $x$ is $qD_B-2\pi=q\kappa F'$
+by \eqref{eq:action}. Its restriction to $E$ is consequently a
+constant plus $q\kappa F$. For both fields the periodic kinetic momenta are $1-E$ up to
+null sets, although the flux shifts in $\eta$ may differ. Their action
+measures are equivalent to the corresponding affine images of
+the two measures constructed above. Fourier decay passes in both
+directions between equivalent measures, and is preserved by
+invertible affine maps. Since $\norm{\A}_\infty<1$, the two
+different counting conclusions now follow from \thmref{thm:decay}.
+
+\section*{Scope of the finite checks}
+The accompanying \texttt{verify.py} checks finite identities for
+hemisphere spectra, signed turns, Abel series, period fractions,
+mixed angular modes, Landau counts, linearized returns, Abel sums
+and digit prefixes. The inversion, constructions, spectral estimates
+and Fourier decay criterion are analytic. The geometric theorems used in
+Sections~\ref{sec:geometry} and~\ref{sec:maggeometry} are external.
+
+\newpage
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\newcommand{\zref}[1]{\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}
+\newcommand{\aref}[1]{\href{https://doi.org/10.48550/arXiv.#1}{arXiv:#1}}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+\bibitem{BaurD}
+M.~Baur,
+\emph{Exact eigenvalue counts for the disk},
+\aref{2611.38739} (2026).
+
+\bibitem{BaurN}
+M.~Baur,
+\emph{Exact eigenvalue counts for the disk II: Neumann boundary conditions},
+\aref{2612.37513} (2026).
+
+\bibitem{BK}
+N.~Berglund and H.~Kunz,
+\href{https://doi.org/10.1007/BF02183641}{\emph{Integrability and ergodicity of classical billiards in a magnetic field}},
+J.~Statist.\ Phys.\ \textbf{83} (1996), nos.~1--2, 81--126.
+\href{https://arxiv.org/abs/chao-dyn/9501009}{Author text}.
+
+\bibitem{Bialy}
+M.~Bialy,
+\emph{Magnetic billiards: duality and magnetic Radon property},
+\aref{2610.33782} (2026).
+
+\bibitem{BB}
+J.~Blaschke and M.~Brack,
+\href{https://doi.org/10.1103/PhysRevA.56.182}{\emph{Periodic orbit theory of a circular billiard in homogeneous magnetic fields}},
+Phys.\ Rev.\ A \textbf{56} (1997), no.~1, 182--194.
+\href{https://arxiv.org/abs/cond-mat/9704008}{Author text}.
+
+\bibitem{Bluhm}
+C.~E.~Bluhm,
+\href{https://doi.org/10.1090/S0002-9939-00-05276-X}{\emph{Liouville numbers, Rajchman measures, and small Cantor sets}},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{128} (2000), no.~9, 2637--2640.
+
+\bibitem{BD}
+I.~V.~Bogdanov and Yu.~N.~Demkov,
+\href{https://www.jetp.ras.ru/cgi-bin/dn/e_055_06_1037.pdf}{\emph{New classical inversion formulas for centrosymmetric electric and magnetic fields; focusing potentials}},
+Sov.\ Phys.\ JETP \textbf{55} (1982), no.~6, 1037--1041.
+
+\bibitem{Dowker}
+J.~S.~Dowker,
+\href{https://doi.org/10.1088/0305-4470/38/21/017}{\emph{The hybrid spectral problem and Robin boundary conditions}},
+J.~Phys.~A: Math.\ Gen.\ \textbf{38} (2005), no.~21, 4735--4754.
+\href{https://arxiv.org/pdf/math/0409442\#page=11}{Preprint, p.~11}.
+
+\bibitem{HHZ}
+H.~Hu, L.-H.~Huang and W.~Zou,
+\emph{Ivrii's conjecture and the two-term Weyl law in the plane},
+\aref{2612.30032} (2026).
+
+\bibitem{HWZ}
+X.~Huang, X.~Wang and C.~Zhang,
+\emph{Weyl laws for Schr\"odinger operators on compact manifolds with boundary},
+\aref{2409.05252} (2024).
+
+\bibitem{IvriiPeriodic}
+V.~Ivrii,
+\emph{Operators with periodic Hamiltonian flows in domains with the boundary},
+\aref{1005.0936} (2010).
+
+\bibitem{IvriiSurvey}
+V.~Ivrii,
+\href{https://doi.org/10.1007/s13373-016-0089-y}{\emph{100 years of Weyl's law}},
+Bull.\ Math.\ Sci.\ \textbf{6} (2016), no.~3, 379--452.
+\href{https://arxiv.org/pdf/1608.03963\#page=40}{Author text, Example 3.1.8}.
+
+\bibitem{IvriiBook}
+V.~Ivrii,
+\href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}{\emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications}},
+author text, July 9, 2023, Chapters 4, 7 and 11.
+
+\bibitem{JSS}
+D.~Jakobson, Y.~Safarov and A.~Strohmaier, with an appendix by
+Y.~Colin de Verdi\`ere,
+\href{https://doi.org/10.1353/ajm.2015.0027}{\emph{The semiclassical theory of discontinuous systems and ray-splitting billiards}},
+Amer.\ J.\ Math.\ \textbf{137} (2015), no.~4, 859--906.
+\href{https://arxiv.org/abs/1301.6783}{Author text}.
+
+\bibitem{Liu}
+M.~Liu,
+\href{https://hexagonmath.org/2612.06639}{\emph{Landau levels and the scalar index of harmonic two-spheres}},
+Hexagon 2612.06639 (2026).
+
+\bibitem{NRV}
+D.~T.~Nguyen, N.~Raymond and S.~V\~u Ng\d{o}c,
+\href{https://doi.org/10.4171/LEM/64-3/4-7}{\emph{Boundary effects on the magnetic Hamiltonian dynamics in two dimensions}},
+Enseign.\ Math.\ (2) \textbf{64} (2018), nos.~3--4, 353--369.
+
+\bibitem{Airy}
+F.~W.~J.~Olver,
+\href{https://dlmf.nist.gov/9.7}{\emph{Airy and related functions}},
+NIST Digital Library of Mathematical Functions, Chapter 9, \S9.7.
+
+\bibitem{Euclidean}
+Q.~Peng and P.~Wu,
+\emph{Finite-order nondegeneracy and measure-zero periodic trajectories for smooth Euclidean billiards},
+Zenodo (2026), \zref{25514663}.
+
+\bibitem{Space}
+Q.~Peng and P.~Wu,
+\emph{Finite-order nondegeneracy and measure-zero periodic trajectories for smooth billiards in hyperbolic and spherical space forms},
+Zenodo (2026), \zref{25635885}.
+
+\bibitem{Quant}
+Q.~Peng and P.~Wu,
+\emph{Quantitative two-term Weyl laws on smooth bounded Euclidean domains},
+Zenodo (2026), \zref{25414602}.
+
+\bibitem{Magnetic}
+Q.~Peng and P.~Wu,
+\emph{Sharp dichotomy for periodic trajectories, finite-order nondegeneracy, and algebraic integrability of planar magnetic billiards},
+Zenodo (2026), \zref{25625401}.
+
+\bibitem{PP}
+V.~Petkov and G.~Popov,
+\href{https://www.numdam.org/item/AIHPA_1998__68_1_17_0/}{\emph{Semi-classical trace formula and clustering of eigenvalues for Schr\"odinger operators}},
+Ann.\ Inst.\ H.\ Poincar\'e Phys.\ Th\'eor.\ \textbf{68} (1998), no.~1, 17--83.
+
+\bibitem{PushW}
+A.~Pushnitski and I.~Wigman,
+\href{https://doi.org/10.2140/pmp.2025.6.81}{\emph{Eigenvalue clusters for the hemisphere Laplacian with variable Robin condition}},
+Probab.\ Math.\ Phys.\ \textbf{6} (2025), no.~1, 81--109.
+
+\bibitem{RW}
+Z.~Rudnick and I.~Wigman,
+\href{https://doi.org/10.1007/s40316-021-00155-9}{\emph{On the Robin spectrum for the hemisphere}},
+Ann.\ Math.\ Qu\'e.\ \textbf{46} (2022), no.~1, 121--137.
+
+\bibitem{Safarov}
+Yu.~G.~Safarov,
+\href{https://doi.org/10.1070/IM1989v033n03ABEH000856}{\emph{Exact asymptotics of the spectrum of a boundary value problem, and periodic billiards}},
+Math.\ USSR-Izv.\ \textbf{33} (1989), no.~3, 553--573.
+
+\bibitem{Shmalo}
+Y.~Shmalo,
+\href{https://github.com/yspennstate/exact-neumann-counts-disk}{\emph{Exact eigenvalue counts for the disk with a Robin condition}},
+preprint (2026).
+
+\bibitem{Mink}
+P.~Wu and Q.~Peng,
+\emph{Open sets of periodic orbits in smooth Minkowski billiards},
+Zenodo (2026), \zref{25386461}.
+
+\bibitem{Collar}
+P.~Wu and Q.~Peng,
+\emph{Rigidity of smooth magnetic billiards with a foliated grazing collar},
+Zenodo (2026), \zref{25302665}.
+
+\bibitem{Flat}
+P.~Wu and Q.~Peng,
+\emph{Unconditional Ivrii conjecture, two-term Weyl laws, and asymptotic P\'olya inequalities on compact flat and hyperbolic manifolds with boundary},
+Zenodo (2026), \zref{25227134}.
+
+\bibitem{Finite}
+P.~Wu and Q.~Peng,
+\emph{Uniform finite regularity for Ivrii's conjecture on bounded Euclidean billiards},
+Zenodo (2026), \zref{25635871}.
+\end{thebibliography}
+\endgroup
+\end{document}
